@@ -150,8 +150,8 @@ export const siteConfig = {
   // Enduro/Gravity has a minimum age. Shown on the Enduro/Gravity page, /register, and the FAQ.
   enduroMinimumAge: 10,
   contact: {
-    email: 'info@lakemountainflyers.com',
-    sponsorshipEmail: 'info@lakemountainflyers.com',
+    email: 'info@flyerscycling.org',
+    sponsorshipEmail: 'info@flyerscycling.org',
     location: 'Utah County, Utah',
   },
   integrations: {

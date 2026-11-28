@@ -16,8 +16,8 @@ describe('withBase', () => {
 
   it('leaves external URLs, mailto, and hash anchors untouched', () => {
     expect(withBase('https://www.zeffy.com/', '/flyers/')).toBe('https://www.zeffy.com/');
-    expect(withBase('mailto:info@lakemountainflyers.com', '/flyers/')).toBe(
-      'mailto:info@lakemountainflyers.com',
+    expect(withBase('mailto:info@flyerscycling.org', '/flyers/')).toBe(
+      'mailto:info@flyerscycling.org',
     );
     expect(withBase('#pathway-finder', '/flyers/')).toBe('#pathway-finder');
   });
