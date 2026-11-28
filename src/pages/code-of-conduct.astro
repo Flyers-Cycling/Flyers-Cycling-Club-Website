@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import ComingSoon from '../components/layout/ComingSoon.astro';
+import { siteConfig } from '../data/site';
+import { withBase } from '../lib/urls';
+
+// Draft written Nov 28, 2026, with the NICA student-athlete code and Durango DEVO's rider
+// rules as inspiration. The board still needs to approve it (see docs/plan.md).
+const { email } = siteConfig.contact;
+const link = 'text-flyers-red-deep font-bold underline';
+const card = 'rounded-2xl border border-neutral-200 bg-white p-6 shadow-xs sm:p-8';
+const sectionHeading =
+  'font-display text-flyers-slate-dark text-3xl font-black tracking-wide uppercase';
+const list = 'text-flyers-iron mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed';
+const intro = 'text-flyers-charcoal mt-3 text-base leading-relaxed';
+
+const sectionLinks = [
+  { href: '#everyone', label: 'Everyone' },
+  { href: '#riders', label: 'Riders' },
+  { href: '#jr-flyers', label: 'Jr. Flyers' },
+  { href: '#parents', label: 'Parents' },
+  { href: '#coaches', label: 'Coaches and volunteers' },
+  { href: '#broken', label: 'If it gets broken' },
+];
+---
+
+<BaseLayout
+  title="Code of conduct"
+  description="How Flyers riders, parents, coaches, and volunteers treat each other and the trail, across Flyers XC, Flyers Enduro/Gravity, and Jr. Flyers."
+>
+  <PageHero eyebrow="Code of conduct" title="How we ride together">
+    <p>
+      One code for the whole club: riders, parents, coaches, and volunteers in Flyers XC, Flyers
+      Enduro/Gravity, and Jr. Flyers. It applies at practices, races, camps, trail days, and in our
+      Slack and group chats.
+    </p>
+  </PageHero>
+
+  <div class="py-14 sm:py-16">
+    <div class="mx-auto max-w-5xl space-y-10 px-4 sm:px-6 lg:px-8">
+      <nav aria-label="On this page">
+        <ul class="flex flex-wrap gap-2">
+          {
+            sectionLinks.map(({ href, label }) => (
+              <li>
+                <a
+                  href={href}
+                  class="text-flyers-slate-dark hover:border-flyers-red inline-flex min-h-12 items-center rounded-full border border-neutral-200 bg-white px-4 text-sm font-extrabold transition"
+                >
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <section
+        id="everyone"
+        aria-labelledby="everyone-heading"
+        class={`${card} border-t-flyers-red scroll-mt-28 border-t-4`}
+      >
+        <h2 id="everyone-heading" class={sectionHeading}>For everyone</h2>
+        <p class={intro}>
+          Flyers works because people look out for each other. Fast or new, 6 or 46, these apply to
+          you.
+        </p>
+        <ul class={list}>
+          <li>Treat every rider, parent, coach, and trail user with respect.</li>
+          <li>
+            No bullying, hazing, harassment, or put-downs about how someone rides, looks, or where
+            they come from. That includes online.
+          </li>
+          <li>Ask before you touch someone. That includes hugs.</li>
+          <li>
+            No alcohol, tobacco, vaping, marijuana, or illegal drugs at any Flyers activity. That
+            includes performance-enhancing drugs on the U.S. Anti-Doping Agency's banned list.
+          </li>
+          <li>Don't damage, tamper with, or trespass on anyone's property.</li>
+          <li>
+            Speak up when something feels wrong. Tell a coach, or use the contact at the bottom of
+            this page.
+          </li>
+        </ul>
+      </section>
+
+      <section id="riders" aria-labelledby="riders-heading" class={`${card} scroll-mt-28`}>
+        <h2 id="riders-heading" class={sectionHeading}>Riders</h2>
+        <p class={intro}>You don't have to be fast. You do have to be a good teammate.</p>
+
+        <h3 class="text-flyers-slate-dark mt-6 text-base font-extrabold">Ride safe</h3>
+        <ul class={list}>
+          <li>Wear your helmet any time you're on your bike. No helmet, no ride.</li>
+          <li>
+            Show up with a bike that works. Do the <a
+              href={withBase('/learn/pre-ride-check')}
+              class={link}>pre-ride check</a
+            > at home, not at the trailhead.
+          </li>
+          <li>Ride in control and inside your skills. Try new features with a coach close by.</li>
+          <li>Stay with your group. If you need to stop or leave, tell your ride leader first.</li>
+          <li>Follow traffic laws any time you ride on a road or cross one.</li>
+          <li>
+            If you see something dangerous, like a downed tree or a loose dog, stop and tell a
+            coach.
+          </li>
+        </ul>
+
+        <h3 class="text-flyers-slate-dark mt-6 text-base font-extrabold">Be a good teammate</h3>
+        <ul class={list}>
+          <li>
+            Listen to your coaches and follow their calls, even when you'd rather keep riding.
+          </li>
+          <li>Wait for the slowest rider. Cheer for the one at the back.</li>
+          <li>Racing is optional. Nobody gets teased for racing or for not racing.</li>
+          <li>Win and lose like someone people want to ride with.</li>
+          <li>Don't egg someone on to break this code, and don't help them do it.</li>
+          <li>
+            When you wear Flyers colors, people see the club. Ride like you're representing your
+            team, your sport, and your town.
+          </li>
+        </ul>
+
+        <h3 class="text-flyers-slate-dark mt-6 text-base font-extrabold">Take care of the trail</h3>
+        <ul class={list}>
+          <li>
+            Follow <a href={withBase('/learn/trail-etiquette')} class={link}>trail manners</a>:
+            yield to hikers, horses, and riders climbing. Say hi and say when you're passing.
+          </li>
+          <li>Ride only legal, open trails. Don't cut switchbacks or ride around puddles.</li>
+          <li>Skip muddy trails. Pack out your trash, wrappers included.</li>
+        </ul>
+      </section>
+
+      <section
+        id="jr-flyers"
+        aria-labelledby="jr-heading"
+        data-program="jr-flyers"
+        class="scroll-mt-28"
+      >
+        <div class={`${card} border-l-program-accent border-l-4`}>
+          <h2 id="jr-heading" class={sectionHeading}>Jr. Flyers version</h2>
+          <p class={intro}>For our youngest riders. Parents, read these together.</p>
+          <ol
+            class="text-flyers-charcoal mt-4 list-decimal space-y-2 pl-6 text-base leading-relaxed font-bold"
+          >
+            <li>Helmet on before you get on your bike.</li>
+            <li>Listen to your coach.</li>
+            <li>Stay with your group.</li>
+            <li>Be kind to everyone on the trail.</li>
+            <li>If you're hurt, scared, or worried, tell a grown-up right away.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="parents" aria-labelledby="parents-heading" class={`${card} scroll-mt-28`}>
+        <h2 id="parents-heading" class={sectionHeading}>Parents and guardians</h2>
+        <p class={intro}>
+          Your rider takes their cues from you. The most useful thing you can be is a fan.
+        </p>
+        <ul class={list}>
+          <li>Cheer for every Flyer, not only your own. Leave the coaching to the coaches.</li>
+          <li>
+            Save worries about your rider's group, their pace, or a coach's call for after the ride.
+            Talk to the coach privately, or email us.
+          </li>
+          <li>
+            Treat race officials, other teams, and volunteers the way you'd want to be treated.
+          </li>
+          <li>
+            Be on time at the start and end of each ride, and make sure the coach can reach you.
+          </li>
+          <li>
+            Tell your rider's coach about injuries, health needs, or anything that might affect a
+            ride.
+          </li>
+          <li>Keep posts and group chats kind. Don't share other kids' photos without asking.</li>
+        </ul>
+      </section>
+
+      <section id="coaches" aria-labelledby="coaches-heading" class={`${card} scroll-mt-28`}>
+        <h2 id="coaches-heading" class={sectionHeading}>Coaches and volunteers</h2>
+        <p class={intro}>
+          Families trust us with their kids, so the rules for adults are the strictest on this page.
+        </p>
+        <ul class={list}>
+          <li>{siteConfig.coachScreening}</li>
+          <li>
+            Never be alone one-on-one with a rider. That holds for rides, car trips, and messages.
+            Text or DM a rider only in a group that includes a parent or another coach.
+          </li>
+          <li>
+            Put safety ahead of the ride plan. When in doubt, walk it, turn around, or call it.
+          </li>
+          <li>
+            Coach every rider in your group, not only the fast ones. Praise effort and progress.
+          </li>
+          <li>Use a calm voice. No yelling at riders, no shaming, and no physical punishment.</li>
+          <li>Keep family and rider information private, and use it only for Flyers business.</li>
+          <li>
+            Report any concern about a rider's safety or well-being to the board right away. If a
+            child is in danger, call 911 first.
+          </li>
+        </ul>
+        <p class="text-flyers-iron mt-4 text-sm leading-relaxed">
+          More on screening and the two-adult rule is on the <a
+            href={withBase('/safety')}
+            class={link}>safety page</a
+          >.
+        </p>
+      </section>
+
+      <div id="broken" class="scroll-mt-28">
+        <ComingSoon id="broken-heading" title="If the code gets broken">
+          <!-- TODO(board): the club's Disciplinary Policy (named in the 2022 waiver). Add its steps
+               here or link it: for example a talk with the coach, then a call with parents, then
+               sitting out, then removal. Say who decides and which behavior skips straight to
+               removal. Remember the no-refunds policy. Confirm the new waiver still has riders and a
+               parent sign the code. -->
+          <p>
+            Each rider and one parent agree to this code when they sign the club waiver. Most
+            problems get fixed with a quick talk on the trail. When they don't, the board reviews it
+            under the club's disciplinary policy. This section will spell out those steps.
+          </p>
+        </ComingSoon>
+      </div>
+
+      <section
+        aria-labelledby="conduct-concern-heading"
+        class="dark-surface flyers-banner-bg rounded-2xl p-6 text-white shadow-md sm:p-8"
+      >
+        <h2
+          id="conduct-concern-heading"
+          class="font-display text-3xl font-black tracking-wide text-white uppercase"
+        >
+          Raise a concern
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-white/90">
+          Saw something that broke this code? Email <a
+            href={`mailto:${email}?subject=Code%20of%20conduct%20concern`}
+            class="text-flyers-gold font-bold underline">{email}</a
+          >. The board will follow up and keep it private. If anyone is in danger, call 911 first.
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

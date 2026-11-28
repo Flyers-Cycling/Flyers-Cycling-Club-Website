@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/layout/PageHero.astro';
-import ComingSoon from '../components/layout/ComingSoon.astro';
 import { siteConfig } from '../data/site';
 import { formatEventDateRange } from '../lib/dates';
 import { upcomingEvents } from '../lib/events';
@@ -363,13 +362,16 @@ const sectionLinks = [
             </ul>
           </section>
 
-          <ComingSoon id="conduct-heading" title="Code of conduct">
-            <!-- TODO(board): the rider and parent code of conduct, and what happens if it's broken. -->
-            <p>
-              A short code of conduct for riders and parents, covering how we treat teammates,
-              coaches, and other trail users.
+          <section aria-labelledby="conduct-heading" class={card}>
+            <h3 id="conduct-heading" class={cardHeading}>Code of conduct</h3>
+            <p class={body}>
+              One code for riders, parents, coaches, and volunteers: be a good teammate, ride in
+              control, take care of the trail, and speak up when something feels wrong.
             </p>
-          </ComingSoon>
+            <p class="mt-3 text-sm">
+              <a href={withBase('/code-of-conduct')} class={link}>Read the code of conduct</a>
+            </p>
+          </section>
         </div>
       </section>
 

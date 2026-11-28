@@ -19,6 +19,7 @@ const CORE_ROUTES = [
   '/brand',
   '/onboarding',
   '/how-we-operate',
+  '/code-of-conduct',
   '/faq',
   '/safety',
   '/scholarships',
