@@ -20,6 +20,7 @@ const CORE_ROUTES = [
   '/onboarding',
   '/how-we-operate',
   '/code-of-conduct',
+  '/waiver',
   '/faq',
   '/safety',
   '/scholarships',
