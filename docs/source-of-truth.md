@@ -45,7 +45,7 @@ One file each in `src/content/programs/`: `xc.md`, `enduro.md`, `jr-flyers.md`. 
 | XC and Enduro/Gravity form links | `siteConfig.registration.forms`              | Confirmed (Randall, Nov 22 2026). Hidden until `opensDate` |
 | Jr. Flyers opening date          | `registrationWindowLabel` in `jr-flyers.md`  | Needs board                                                |
 | Refund policy                    | `siteConfig.refundPolicy`                    | Confirmed: no refunds (Randall, Nov 22 2026)               |
-| Waiver                           | `/onboarding` (link when ready)              | Needs board: Randall is writing it                         |
+| Waiver                           | `src/pages/waiver.astro` (`/waiver`)         | Approved (Randall, Nov 28 2026). Attorney review pending   |
 
 ## People
 
