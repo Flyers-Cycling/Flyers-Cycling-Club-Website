@@ -116,11 +116,10 @@ const sectionLinks = [
             <h3 id="races-heading" class={cardHeading}>Races</h3>
             <p class={body}>
               Racing is optional. Riders who want to race pick the races that suit them and sign up
-              on the organizer's site. Coaches help them get ready, and at races we share a team
-              shade tent.
+              on the organizer's site. Coaches and the team shade tent are at every race listed
+              here.
             </p>
-            <!-- TODO(board): which races coaches and the team tent go to (all of them, or a
-                 chosen few each season). -->
+            <!-- Confirmed by Randall (Nov 28, 2026): coaches and the tent go to the races we list. -->
             <ul class="text-flyers-iron mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed">
               {
                 raceSeries.map(({ data }) => (
@@ -228,17 +227,18 @@ const sectionLinks = [
             </ul>
           </section>
 
-          <ComingSoon id="joining-slack-heading" title="Getting into Slack">
-            <!-- TODO(board): when families get the Slack invite, whether riders join too or only
-                 parents, which channels to join, and the Google Calendar subscribe link
-                 (siteConfig.integrations.googleCalendarEmbedUrl). -->
-            <p>
-              Invite links go out to registered families. Missing one? Email <a
+          <section aria-labelledby="joining-slack-heading" class={card}>
+            <h3 id="joining-slack-heading" class={cardHeading}>Getting into Slack</h3>
+            <!-- Confirmed by Randall (Nov 28, 2026). TODO(board): which channels to join, and the
+                 Google Calendar subscribe link (siteConfig.integrations.googleCalendarEmbedUrl). -->
+            <p class={body}>
+              We send the Slack invite right after registration closes. Riders and parents both
+              join. No invite a few days after registration closes? Email <a
                 href={`mailto:${email}`}
                 class={link}>{email}</a
               >.
             </p>
-          </ComingSoon>
+          </section>
         </div>
       </section>
 
@@ -312,14 +312,24 @@ const sectionLinks = [
             </p>
           </section>
 
-          <ComingSoon id="training-plans-heading" title="Training plans for racers">
-            <!-- TODO(board): what Flyers XC Comp training looks like outside practice (written plans?
-                 weekly hours? TrainingPeaks or Strava?), and whether Enduro/Gravity racers get one. -->
-            <p>
-              Flyers XC Comp adds structured training on top of practice. We'll post how that works,
-              and how much riding it asks for each week.
+          <section aria-labelledby="training-plans-heading" class={card}>
+            <h3 id="training-plans-heading" class={cardHeading}>Training plans for racers</h3>
+            <!-- TrainingPeaks confirmed by Randall (Nov 28, 2026). TODO(board): how many hours a week
+                 Comp plans usually ask for, and whether Enduro/Gravity racers get plans too. -->
+            <p class={body}>
+              Flyers XC Comp riders get their training plan in TrainingPeaks. Set up a free
+              TrainingPeaks account, then use the club's coach link to connect with your coach.
             </p>
-          </ComingSoon>
+            <p class="mt-4">
+              <a
+                href={siteConfig.integrations.trainingPeaksCoachUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bg-flyers-red hover:bg-flyers-red-bright inline-flex min-h-12 items-center rounded-xl px-5 py-2 text-sm font-extrabold text-white transition"
+                >Connect in TrainingPeaks</a
+              >
+            </p>
+          </section>
         </div>
       </section>
 
@@ -397,11 +407,21 @@ const sectionLinks = [
             </p>
           </section>
 
-          <ComingSoon id="drop-off-heading" title="Drop-off and pickup">
-            <!-- TODO(board): whether parents stay for practice or can drop off (and from what age),
-                 how early to arrive, and the pickup plan. -->
-            <p>Whether you stay for practice or drop off, and when to be back for pickup.</p>
-          </ComingSoon>
+          <section aria-labelledby="drop-off-heading" class={card}>
+            <h3 id="drop-off-heading" class={cardHeading}>Drop-off and ride leaders</h3>
+            <!-- Drop-off confirmed by Randall (Nov 28, 2026). TODO(board): how early to arrive and
+                 the pickup plan. -->
+            <p class={body}>
+              You can drop your rider off at practice. If you can stay and ride, we need you: ride
+              leaders and sweeps let us keep groups small. You don't need to be fast, and a coach
+              will show you what to do.
+            </p>
+            <p class="mt-3 text-sm">
+              <a href={withBase('/coaches/resources/ride-leader-checklist')} class={link}
+                >What ride leaders do</a
+              >
+            </p>
+          </section>
 
           <section aria-labelledby="costs-heading" class={`${card} md:col-span-2`}>
             <h3 id="costs-heading" class={cardHeading}>Costs and refunds</h3>
