@@ -143,5 +143,5 @@ Open facts the site needs. Resolve one, update the fact in its home ([source-of-
 - [ ] How we operate page (Nov 28, 2026): Slack invite timing, whether riders join Slack or only parents, and which channels
 - [ ] How we operate page: which races coaches and the team tent go to
 - [ ] How we operate page: Flyers XC Comp training plans outside practice (and any for Enduro/Gravity racers)
-- [ ] How we operate page: the rider and parent code of conduct
+- [ ] How we operate page: the rider and parent code of conduct. Drafted at /code-of-conduct (Nov 28, 2026) for riders, parents, coaches, and volunteers. Still needed: board approval, the consequences ladder and who decides, and whether families sign it at registration.
 - [ ] How we operate page: drop-off and pickup (do parents stay, from what age can they drop off)
