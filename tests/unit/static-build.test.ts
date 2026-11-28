@@ -14,6 +14,8 @@ const EXPECTED_HTML_FILES = [
   'brand/index.html',
   'onboarding/index.html',
   'how-we-operate/index.html',
+  'code-of-conduct/index.html',
+  'waiver/index.html',
   'winter-camp/index.html',
   'faq/index.html',
   'schedule/index.html',

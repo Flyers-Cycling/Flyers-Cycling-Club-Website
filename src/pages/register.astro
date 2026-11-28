@@ -124,6 +124,18 @@ const isOpen = anyRegistrationOpen();
             <span class="text-flyers-red font-black" aria-hidden="true">&#10003;</span>
             <span>{siteConfig.refundPolicy}</span>
           </li>
+          <li class="flex items-start gap-3">
+            <span class="text-flyers-red font-black" aria-hidden="true">&#10003;</span>
+            <span
+              >Each form asks you to agree to the <a
+                href={withBase('/waiver')}
+                class="text-flyers-red-deep font-bold underline">waiver and release</a
+              > and the <a
+                href={withBase('/code-of-conduct')}
+                class="text-flyers-red-deep font-bold underline">code of conduct</a
+              >. Read them first.</span
+            >
+          </li>
         </ul>
         <p class="text-flyers-iron mt-6 text-sm leading-relaxed">
           Questions? Email <a

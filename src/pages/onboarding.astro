@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/layout/PageHero.astro';
-import ComingSoon from '../components/layout/ComingSoon.astro';
 import { siteConfig } from '../data/site';
 import { programTheme } from '../lib/programs';
 import { withBase } from '../lib/urls';
@@ -114,10 +113,15 @@ const heading = 'font-display text-flyers-slate-dark text-2xl font-black trackin
         </p>
       </section>
 
-      <ComingSoon id="handbook-forms-heading" title="Waiver">
-        <!-- TODO(board): Randall is writing the waiver. Link it here when it's ready. -->
-        <p>Every rider needs a signed waiver before their first ride.</p>
-      </ComingSoon>
+      <section aria-labelledby="handbook-forms-heading" class={card}>
+        <h2 id="handbook-forms-heading" class={heading}>Waiver</h2>
+        <p class="text-flyers-iron mt-2 text-sm leading-relaxed">
+          You agree to the <a href={withBase('/waiver')} class={link}>waiver and release</a> and the <a
+            href={withBase('/code-of-conduct')}
+            class={link}>code of conduct</a
+          > in the registration form. Every rider needs it done before their first ride.
+        </p>
+      </section>
 
       <section aria-labelledby="handbook-more-heading" class={card}>
         <h2 id="handbook-more-heading" class={heading}>Good to know</h2>

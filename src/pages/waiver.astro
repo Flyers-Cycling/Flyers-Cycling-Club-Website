@@ -1,0 +1,343 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import { siteConfig } from '../data/site';
+import { withBase } from '../lib/urls';
+
+// Approved by Randall (Nov 28, 2026). Families agree to it with required questions in each Zeffy
+// registration form, so keep this URL stable. When the text changes, update `updated` below so
+// families can tell which version they agreed to.
+// Signed copies, rider details, and health info live in Zeffy only. Never put them in this repo.
+// TODO(board): a Utah attorney hasn't reviewed this yet. The open questions (parent releases for
+// minors under Hawkins v. Peart, the narrow indemnity, "recreational purpose" in Utah Code 57-14-102,
+// and whether a checkbox plus typed name is enough) are in the waiver draft doc.
+const updated = 'November 28, 2026';
+const { legalEntity, refundPolicy } = siteConfig;
+const { email } = siteConfig.contact;
+const { season } = siteConfig.registration;
+const link = 'text-flyers-red-deep font-bold underline';
+const card = 'rounded-2xl border border-neutral-200 bg-white p-6 shadow-xs sm:p-8';
+const sectionHeading =
+  'font-display text-flyers-slate-dark text-2xl font-black tracking-wide uppercase';
+const body = 'text-flyers-charcoal mt-3 space-y-3 text-base leading-relaxed';
+const list = 'text-flyers-charcoal mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed';
+
+const sectionLinks = [
+  { href: '#covers', label: 'Who it covers' },
+  { href: '#risks', label: 'Risks' },
+  { href: '#release', label: 'Release' },
+  { href: '#medical', label: 'Medical care' },
+  { href: '#photos', label: 'Photos' },
+  { href: '#conduct', label: 'Code of conduct' },
+  { href: '#refunds', label: 'Refunds' },
+  { href: '#agreeing', label: 'Agreeing' },
+];
+---
+
+<BaseLayout
+  title="Waiver and release"
+  description="The Flyers Cycling Club waiver and release that every family agrees to when they register a rider for Flyers XC, Flyers Enduro/Gravity, or Jr. Flyers."
+>
+  <PageHero eyebrow="Registration" title="Waiver and release">
+    <p>
+      Every family agrees to this when they register a rider. Please read it before you fill out the
+      form. It gives up some legal rights, so ask us at <a
+        href={`mailto:${email}?subject=Waiver%20question`}
+        class="text-flyers-gold font-bold underline">{email}</a
+      > if anything is unclear.
+    </p>
+    <p class="mt-3 text-sm text-white/80">Last updated {updated}.</p>
+  </PageHero>
+
+  <div class="py-14 sm:py-16">
+    <div class="mx-auto max-w-3xl space-y-8 px-4 sm:px-6 lg:px-8">
+      <nav aria-label="On this page">
+        <ul class="flex flex-wrap gap-2">
+          {
+            sectionLinks.map(({ href, label }) => (
+              <li>
+                <a
+                  href={href}
+                  class="text-flyers-slate-dark hover:border-flyers-red inline-flex min-h-12 items-center rounded-full border border-neutral-200 bg-white px-4 text-sm font-extrabold transition"
+                >
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <section id="covers" aria-labelledby="covers-heading" class={`${card} scroll-mt-28`}>
+        <h2 id="covers-heading" class={sectionHeading}>1. Who this covers</h2>
+        <div class={body}>
+          <p>
+            This agreement is between <strong>{legalEntity}</strong>, a Utah nonprofit that runs
+            Flyers Cycling Club ("the Club"), and the rider and parent or legal guardian who agree
+            to it in the registration form.
+          </p>
+          <p>
+            It covers every Club activity for the {season} season, in any program the rider joins: Flyers
+            XC (Devo and Comp), Flyers Enduro/Gravity, and Jr. Flyers. That includes practices, group
+            rides, skills clinics, camps (including winter camp), races the Club attends as a team, trail
+            days, social events, meetings, and using Club equipment and tools. It applies anywhere we
+            ride, in Utah or out of state, on public or private land.
+          </p>
+          <p>
+            <strong>Getting there and supervision.</strong> Families provide their own transportation,
+            food, lodging, and supervision for Club activities, unless the Club tells you otherwise for
+            a specific event. Coaches and volunteers aren't responsible for driving or supervising your
+            rider outside the activity itself. If your rider bikes to or from a Club activity, that's
+            your family's choice, the ride isn't supervised by the Club, and you accept its risks. If
+            you ask or allow a coach or volunteer to drive or watch your rider, you agree the Club and
+            that person aren't liable for what happens. At camps with Club-arranged lodging, like winter
+            camp, Club coaches supervise riders overnight.
+          </p>
+          <p>
+            <strong>Drop-off and pick-up.</strong> Trailhead parking lots are busy with cars, bikes, and
+            people. You're responsible for your rider before the activity starts and after it ends, including
+            if you drop them off and leave.
+          </p>
+          <p>
+            "The Club" in this form also means its board, officers, coaches, volunteers, employees,
+            and agents, and any landowner who lets us ride on their land without charging us.
+          </p>
+          <p>If the rider is 18 or older, the rider agrees for themself.</p>
+        </div>
+      </section>
+
+      <section id="risks" aria-labelledby="risks-heading" class={`${card} scroll-mt-28`}>
+        <h2 id="risks-heading" class={sectionHeading}>2. Mountain biking has real risks</h2>
+        <div class={body}>
+          <p>
+            Mountain biking is a sport where riders fall, and some falls cause serious injuries. Our
+            coaches teach skills and safe riding, but they can't take every risk away. By agreeing,
+            you confirm that you understand these risks and choose to take part anyway.
+          </p>
+          <p>Risks include, but aren't limited to:</p>
+        </div>
+        <ul class={list}>
+          <li>
+            Crashes and falls that cause cuts, broken bones, concussions and other head injuries,
+            spinal injuries, paralysis, or in rare cases death.
+          </li>
+          <li>
+            Trail conditions: rocks, roots, drops, jumps, ramps, loose dirt, mud, ice, washouts,
+            narrow or exposed trail, high elevation, poor visibility, and changes since the last
+            time anyone rode it.
+          </li>
+          <li>
+            Riding on or across public roads, near cars and trucks, including when a rider bikes to
+            or from a practice, ride, or event.
+          </li>
+          <li>
+            Collisions with other riders, hikers, horses, vehicles, wildlife, trees, or features.
+            Some built features can fail.
+          </li>
+          <li>
+            Equipment failure, including the rider's own bike, helmet, and gear, and the way they've
+            been set up or maintained.
+          </li>
+          <li>Using tools and equipment on trail days.</li>
+          <li>
+            Weather: heat, cold, sun, lightning, wind, and sudden storms. Hard exercise,
+            dehydration, and altitude.
+          </li>
+          <li>
+            Remote places where help and cell service can be a long way off, so care can be delayed.
+          </li>
+          <li>
+            Enduro and downhill riding (Flyers Enduro/Gravity) at higher speeds on steeper terrain,
+            often at bike parks and ski areas with lifts and shuttles. Flyers XC Comp and Flyers
+            Enduro/Gravity are more advanced and carry more risk than our beginner groups.
+          </li>
+          <li>Racing, where riders push harder and ride close to others.</li>
+          <li>Travel to rides, races, and camps, and staying overnight at camps.</li>
+          <li>Social activities at Club events, like swimming or trampolines.</li>
+          <li>The rider's own health and fitness that day.</li>
+          <li>Mistakes by the rider, other riders, coaches, or volunteers.</li>
+        </ul>
+        <div class={body}>
+          <p>No list can name every risk.</p>
+          <p>
+            The rider agrees to wear a properly fitted helmet on every ride, wear the gear their
+            program requires (see the gear list on each <a href={withBase('/programs')} class={link}
+              >program page</a
+            >), follow coaches' directions, ride within their ability, and tell a coach if they're
+            hurt or feel unsafe.
+          </p>
+          <p>
+            <strong>The rider's part.</strong> The rider has no physical or mental condition that keeps
+            them from riding safely, and isn't riding against a doctor's advice. Riding is the rider's
+            choice, and they can stop at any time. If the rider sees a hazard that puts them or others
+            at risk, they stop and tell a coach right away. I'll talk with my rider about how following
+            the rules and using good judgment lowers their risk.
+          </p>
+          <p>
+            <strong>Private land.</strong> Some landowners let us ride on their land for free. Under Utah
+            law (Utah Code 57-14-201 and 57-14-202), a landowner who does that isn't promising the land
+            is safe, owes riders no duty to keep it safe or warn them of dangers, and isn't liable for
+            injuries caused by riders or others on the land. That protection doesn't apply if the owner
+            charges a fee or acts willfully or maliciously.
+          </p>
+        </div>
+      </section>
+
+      <section id="release" aria-labelledby="release-heading" class={`${card} scroll-mt-28`}>
+        <h2 id="release-heading" class={sectionHeading}>3. Release of claims</h2>
+        <div class={body}>
+          <p>
+            The Club is run by volunteers who give their time so kids can ride. In exchange for
+            letting the rider take part:
+          </p>
+        </div>
+        <ol class="text-flyers-charcoal mt-3 list-decimal space-y-3 pl-6 text-base leading-relaxed">
+          <li>
+            <strong>Release.</strong> I, the parent or guardian, release the Club from any claims that
+            I, my family, my heirs, or my estate have now or may have later for injury, illness, death,
+            or property loss connected to the rider's Club activities, including claims based on the Club's
+            ordinary negligence. To the extent Utah law allows, I make this release on the rider's behalf
+            too.
+          </li>
+          <li>
+            <strong>Promise not to sue.</strong> I agree not to sue the Club over a claim I've released
+            here.
+          </li>
+          <li>
+            <strong>What this doesn't cover.</strong> This release doesn't cover gross negligence, or
+            harm someone causes on purpose. It doesn't stop anyone from reporting abuse or a safety concern
+            to the Club, to law enforcement, or to child protective services.
+          </li>
+          <li>
+            <strong>Damage I cause.</strong> I agree to pay for damage that I cause, through my own actions
+            or my own property, to Club property or to other people at Club activities. I don't promise
+            to cover claims brought on my rider's behalf. The Club carries liability insurance for those.
+          </li>
+          <li>
+            <strong>Insurance.</strong> The Club carries insurance, and registration includes rider insurance.
+            Ask us at <a href={`mailto:${email}?subject=Insurance%20details`} class={link}
+              >{email}</a
+            > if you'd like the policy details.
+          </li>
+        </ol>
+      </section>
+
+      <section id="medical" aria-labelledby="medical-heading" class={`${card} scroll-mt-28`}>
+        <h2 id="medical-heading" class={sectionHeading}>4. Medical care</h2>
+        <div class={body}>
+          <p>
+            If the rider is hurt or sick and we can't reach you right away, I give permission for
+            Club coaches and volunteers to give first aid, call 911, and arrange transport to a
+            hospital or clinic. I authorize licensed medical providers to treat the rider as they
+            judge necessary. I agree to pay for that care, including ambulance or air transport.
+          </p>
+          <p>
+            We will always try to reach you first. Once the rider is in the care of an ambulance,
+            clinic, or hospital, or back with you, the Club's responsibility for the rider ends.
+          </p>
+          <p>
+            <strong>Concussions.</strong> If a coach thinks the rider may have a head injury, the rider
+            stops riding for the day. They don't ride with the Club again until a licensed health care
+            provider clears them in writing.
+          </p>
+          <p>
+            The registration form asks for the rider's allergies, medications, health conditions,
+            and health insurance. We keep that private and share it only with the rider's coaches. I
+            agree to tell the rider's coach if any of this changes during the season.
+          </p>
+        </div>
+      </section>
+
+      <section id="photos" aria-labelledby="photos-heading" class={`${card} scroll-mt-28`}>
+        <h2 id="photos-heading" class={sectionHeading}>5. Photos and video</h2>
+        <div class={body}>
+          <p>
+            Coaches and parents take photos at rides and races, and we share some of them on our
+            website, social media, sponsor materials, and club emails. Here's how we handle them:
+          </p>
+        </div>
+        <ul class={list}>
+          <li>We never post a rider's full name next to their photo.</li>
+          <li>We don't pay for photos, and riders aren't paid for appearing in them.</li>
+          <li>
+            You can ask us to take down a photo of your rider at any time by emailing <a
+              href={`mailto:${email}?subject=Photo%20take-down`}
+              class={link}>{email}</a
+            >. We'll remove it from anything we control.
+          </li>
+        </ul>
+        <div class={body}>
+          <p>The registration form asks you to choose Yes or No:</p>
+        </div>
+        <ul class={list}>
+          <li>
+            <strong>Yes.</strong> The Club may use photos and video of my rider taken at Club activities.
+          </li>
+          <li>
+            <strong>No.</strong> Please don't use photos or video of my rider. I understand my rider may
+            still show up in the background of a group photo, and I can ask for it to be removed.
+          </li>
+        </ul>
+      </section>
+
+      <section id="conduct" aria-labelledby="conduct-heading" class={`${card} scroll-mt-28`}>
+        <h2 id="conduct-heading" class={sectionHeading}>6. Code of conduct</h2>
+        <div class={body}>
+          <p>
+            The rider and I have read the <a href={withBase('/code-of-conduct')} class={link}
+              >Flyers Code of Conduct</a
+            >. It applies to riders, parents, coaches, and volunteers at practices, races, camps,
+            trail days, and in Club Slack and group chats.
+          </p>
+          <p>
+            The rider agrees to follow the sections for everyone and for riders (and the Jr. Flyers
+            section, for Jr. Flyers riders). I agree to follow the sections for everyone and for
+            parents, including how I act at rides, races, and in Club chats. We understand that if
+            it's broken, a coach may sit a rider out for the day, and the Club may suspend or remove
+            a rider or parent from the program, without a refund.
+          </p>
+        </div>
+      </section>
+
+      <section id="refunds" aria-labelledby="refunds-heading" class={`${card} scroll-mt-28`}>
+        <h2 id="refunds-heading" class={sectionHeading}>7. No refunds</h2>
+        <div class={body}>
+          <p>{refundPolicy}</p>
+          <p>
+            This applies when a rider stops coming, gets hurt, moves, or is removed for breaking the
+            code of conduct, and when rides are called off for weather. The Club spends registration
+            money early in the season on shirts, insurance, and camp lodging.
+          </p>
+          <p>
+            Talk to your rider's coach or email <a
+              href={`mailto:${email}?subject=Help%20with%20costs`}
+              class={link}>{email}</a
+            >. We keep every request private. See <a href={withBase('/scholarships')} class={link}
+              >help with costs</a
+            >.
+          </p>
+        </div>
+      </section>
+
+      <section id="agreeing" aria-labelledby="agreeing-heading" class={`${card} scroll-mt-28`}>
+        <h2 id="agreeing-heading" class={sectionHeading}>8. Agreeing to this policy</h2>
+        <div class={body}>
+          <p>
+            This agreement lasts for the {season} season, through August 31, {season}. Utah law
+            governs it, and any dispute goes to the courts in Utah County, Utah. If a court finds
+            part of it unenforceable, the rest still applies.
+          </p>
+          <p>
+            Families agree with required questions in the registration form. Agreeing there counts
+            the same as signing on paper. The agreement reads:
+          </p>
+          <p class="border-flyers-red bg-flyers-snow rounded-xl border-l-4 p-4 font-bold">
+            I have read the Flyers Waiver and Release. I understand I'm giving up legal rights by
+            agreeing to it. I'm the rider's parent or legal guardian, I have the authority to agree
+            for the rider and for any other parent or guardian, and I agree freely.
+          </p>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

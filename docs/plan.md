@@ -129,7 +129,7 @@ Open facts the site needs. Resolve one, update the fact in its home ([source-of-
 - [ ] What the Enduro/Gravity "gravity rider insurance" is, and why the fee is $150
 - [x] Is there help with costs? Yes, some. Families reach out to a coach.
 - [ ] Scholarship details: what kinds of help (fee waivers, loaner bikes), and can we publish a contact?
-- [ ] Waiver link, and links to the Google Docs behind each policy. Refund policy answered: no refunds (Randall, Nov 22 2026), now in `siteConfig.refundPolicy`.
+- [ ] Links to the Google Docs behind each policy. Waiver answered: approved by Randall (Nov 28 2026), at /waiver; families agree in each Zeffy form. A Utah attorney still needs to review it. Refund policy answered: no refunds (Randall, Nov 22 2026), now in `siteConfig.refundPolicy`.
 - [x] Confirm the club will deliver every sponsor tier perk in `src/content/tiers/` (see Phase 6)
 - [x] Media releases for the Enduro/Gravity photos (confirmed by Randall, Nov 21 2026)
 - [ ] Real photos for the home page hero, coaches, Flyers XC, and Jr. Flyers (Randall uploading to the club Drive folder). Home collage and Flyers XC photos added Nov 22, 2026; still needed: Jr. Flyers photos and the podium hero photo.
@@ -143,5 +143,5 @@ Open facts the site needs. Resolve one, update the fact in its home ([source-of-
 - [x] How we operate page (Nov 28, 2026): Slack invite goes out right after registration closes; riders and parents both join. Still needed: which channels.
 - [x] How we operate page: coaches and the team tent go to every race we list (Randall, Nov 28 2026)
 - [x] How we operate page: Flyers XC Comp training plans are in TrainingPeaks (`siteConfig.integrations.trainingPeaksCoachUrl`). Still needed: weekly hours, and any plans for Enduro/Gravity racers.
-- [ ] How we operate page: the rider and parent code of conduct. The board will write it (Randall, Nov 28 2026).
+- [ ] How we operate page: the rider and parent code of conduct. The board will write it (Randall, Nov 28 2026). A draft is at /code-of-conduct (Nov 28, 2026) for the board to edit. It folds in the athlete code from the 2022 waiver (signed by each rider and one parent). Still needed: board approval, and the Disciplinary Policy the waiver names (steps and who decides).
 - [x] How we operate page: parents can drop off, and we ask parents to help as ride leaders (Randall, Nov 28 2026). Still needed: arrival and pickup times.
