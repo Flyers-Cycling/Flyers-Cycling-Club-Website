@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import OffTrailScene from '../components/layout/OffTrailScene.astro';
 import { programClasses, programTheme } from '../lib/programs';
 import { withBase } from '../lib/urls';
+import { siteConfig } from '../data/site';
 
 const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
 
@@ -114,8 +115,12 @@ const otherTrails = [
       </ul>
 
       <p class="text-flyers-iron mt-8 max-w-2xl text-sm leading-relaxed">
-        Following an older link from <code>lakemountainflyers.com</code> or <code>flyersxc.com</code
-        >? Everything for Flyers XC, Flyers Enduro/Gravity, and Jr. Flyers lives on this site now.
+        Following an older link from {
+          siteConfig.legacyDomains.map((domain, i, all) => [
+            i === 0 ? '' : i === all.length - 1 ? ' or ' : ', ',
+            <code>{domain}</code>,
+          ])
+        }? Everything for Flyers XC, Flyers Enduro/Gravity, and Jr. Flyers lives on this site now.
       </p>
     </div>
   </section>
