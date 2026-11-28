@@ -143,5 +143,5 @@ Open facts the site needs. Resolve one, update the fact in its home ([source-of-
 - [x] How we operate page (Nov 28, 2026): Slack invite goes out right after registration closes; riders and parents both join. Still needed: which channels.
 - [x] How we operate page: coaches and the team tent go to every race we list (Randall, Nov 28 2026)
 - [x] How we operate page: Flyers XC Comp training plans are in TrainingPeaks (`siteConfig.integrations.trainingPeaksCoachUrl`). Still needed: weekly hours, and any plans for Enduro/Gravity racers.
-- [ ] How we operate page: the rider and parent code of conduct. The board will write it (Randall, Nov 28 2026). A draft is at /code-of-conduct (Nov 28, 2026) for the board to edit. Still needed: board approval, the consequences ladder and who decides, and whether families sign it at registration.
+- [ ] How we operate page: the rider and parent code of conduct. The board will write it (Randall, Nov 28 2026). A draft is at /code-of-conduct (Nov 28, 2026) for the board to edit. It folds in the athlete code from the 2022 waiver (signed by each rider and one parent). Still needed: board approval, and the Disciplinary Policy the waiver names (steps and who decides).
 - [x] How we operate page: parents can drop off, and we ask parents to help as ride leaders (Randall, Nov 28 2026). Still needed: arrival and pickup times.
