@@ -1,0 +1,414 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import ComingSoon from '../components/layout/ComingSoon.astro';
+import { siteConfig } from '../data/site';
+import { formatEventDateRange } from '../lib/dates';
+import { upcomingEvents } from '../lib/events';
+import { programTheme } from '../lib/programs';
+import { withBase } from '../lib/urls';
+
+// How the three programs run week to week. Every fact here is read from site.ts or a content
+// collection, or marked TODO(board). Asked for by Randall (Nov 28, 2026).
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+const raceSeries = (await getCollection('races')).sort((a, b) => a.data.order - b.data.order);
+const xc = programs.find(({ data }) => data.programId === 'xc');
+const programTitle = (id: string) =>
+  programs.find(({ data }) => data.programId === id)?.data.title ?? id;
+
+// Club events: everything dated that isn't a weekly practice, a race, or a registration window.
+// Signature rides are stored as practices, so they're named below in words instead.
+const nextEvents = upcomingEvents(await getCollection('events'))
+  .filter(({ data }) => !['practice', 'race', 'registration'].includes(data.category))
+  .slice(0, 3);
+
+const { email } = siteConfig.contact;
+const link = 'text-flyers-red-deep font-bold underline';
+const card = 'rounded-2xl border border-neutral-200 bg-white p-6 shadow-xs sm:p-8';
+const sectionHeading =
+  'font-display text-flyers-slate-dark text-3xl font-black tracking-wide uppercase';
+const cardHeading =
+  'font-display text-flyers-slate-dark text-xl font-black tracking-wide uppercase';
+const body = 'text-flyers-iron mt-2 text-sm leading-relaxed';
+
+const sectionLinks = [
+  { href: '#rides', label: 'Practices and events' },
+  { href: '#communication', label: 'Communication' },
+  { href: '#training', label: 'Training' },
+  { href: '#expectations', label: 'Rider expectations' },
+  { href: '#safety', label: 'Safety' },
+  { href: '#families', label: 'Families' },
+];
+---
+
+<BaseLayout
+  title="How we operate"
+  description="How Flyers XC, Flyers Enduro/Gravity, and Jr. Flyers run: practices, races, and events, how we communicate, how coaches train riders, and what we ask of families."
+>
+  <PageHero eyebrow="Parent handbook" title="How we operate">
+    <p>
+      When we ride, how you'll hear from us, and how coaches work with riders, for all three
+      programs.
+    </p>
+  </PageHero>
+
+  <div class="py-12 sm:py-16">
+    <div class="mx-auto max-w-5xl space-y-14 px-4 sm:px-6 lg:px-8">
+      <nav aria-label="On this page">
+        <ul class="flex flex-wrap gap-2.5">
+          {
+            sectionLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-flyers-slate-dark hover:border-flyers-slate inline-flex min-h-12 items-center rounded-xl border border-neutral-300 bg-white px-4 py-2 text-sm font-extrabold underline-offset-4 hover:underline"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <!-- 1. Practices, races, and events -->
+      <section id="rides" aria-labelledby="rides-heading" class="scroll-mt-28 space-y-6">
+        <div>
+          <h2 id="rides-heading" class={sectionHeading}>Practices, races, and events</h2>
+          <p class="text-flyers-charcoal mt-3 text-base leading-relaxed">
+            The calendar has three kinds of dates. Practices are the weekly rides. Races are
+            optional. Events are the bigger days: meetings, long group rides, camps, and trail work.
+            Every date goes on the <a href={withBase('/schedule')} class={link}>schedule</a>.
+          </p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-3">
+          {
+            programs.map(({ data }) => (
+              <section
+                aria-labelledby={`practice-${data.programId}-heading`}
+                data-program={programTheme(data.accentKey)}
+                class="border-t-program-accent rounded-2xl border border-t-4 border-neutral-200 bg-white p-5 shadow-xs"
+              >
+                <h3 id={`practice-${data.programId}-heading`} class={cardHeading}>
+                  {data.title} practices
+                </h3>
+                <p class="text-flyers-slate mt-1 text-xs font-bold">{data.seasonLabel}</p>
+                <ul class="text-flyers-iron mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+                  {data.practiceSchedule.map((line) => (
+                    <li>{line}</li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          }
+        </div>
+        <!-- TODO(board): Saturday practice location, Tuesday practice times and places for each
+             program, and the Jr. Flyers practice time and location. -->
+        <p class="text-flyers-iron text-sm leading-relaxed">
+          Practice places and Tuesday times are still being set. We'll post them here and in Slack
+          before the season starts.
+        </p>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <section aria-labelledby="races-heading" class={card}>
+            <h3 id="races-heading" class={cardHeading}>Races</h3>
+            <p class={body}>
+              Racing is optional. Riders who want to race pick the races that suit them and sign up
+              on the organizer's site. Coaches help them get ready, and at races we share a team
+              shade tent.
+            </p>
+            <!-- TODO(board): which races coaches and the team tent go to (all of them, or a
+                 chosen few each season). -->
+            <ul class="text-flyers-iron mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed">
+              {
+                raceSeries.map(({ data }) => (
+                  <li>{`${data.series} (${programTitle(data.program)})`}</li>
+                ))
+              }
+            </ul>
+            <p class="mt-3 text-sm">
+              <a href={withBase('/schedule#races')} class={link}>Race dates</a>
+            </p>
+          </section>
+
+          <section aria-labelledby="events-heading" class={card}>
+            <h3 id="events-heading" class={cardHeading}>Club events</h3>
+            <p class={body}>
+              Flyers XC opens its season with a kickoff meeting for riders and parents, then a few
+              long signature rides, like the Winter Classic and the White Rim. Winter camp in St.
+              George is over MLK weekend. Riders and families also join trail days to look after the
+              trails we ride.
+            </p>
+            {
+              nextEvents.length > 0 && (
+                <>
+                  <p class="text-flyers-slate-dark mt-4 text-xs font-extrabold tracking-wider uppercase">
+                    Coming up
+                  </p>
+                  <ul class="mt-2 space-y-1.5 text-sm">
+                    {nextEvents.map(({ data }) => (
+                      <li class="text-flyers-iron">
+                        <span class="text-flyers-slate-dark font-bold">{data.title}</span>,{' '}
+                        {formatEventDateRange(data.startDate, data.endDate)}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )
+            }
+            <p class="mt-3 text-sm">
+              <a href={withBase('/schedule#events')} class={link}>All events</a>
+            </p>
+          </section>
+        </div>
+
+        <section aria-labelledby="weather-heading" class={card}>
+          <h3 id="weather-heading" class={cardHeading}>When rides are called off</h3>
+          <p class={body}>
+            {siteConfig.weatherCalls} No message means the ride is on.
+          </p>
+        </section>
+      </section>
+
+      <!-- 2. Communication -->
+      <section
+        id="communication"
+        aria-labelledby="communication-heading"
+        class="scroll-mt-28 space-y-6"
+      >
+        <div>
+          <h2 id="communication-heading" class={sectionHeading}>How we stay in touch</h2>
+          <p class="text-flyers-charcoal mt-3 text-base leading-relaxed">
+            We use three tools. Each one has a job, so you know where to look.
+          </p>
+        </div>
+
+        <dl class="grid gap-4 md:grid-cols-3">
+          <div class={card}>
+            <dt class={cardHeading}>Slack</dt>
+            <dd class={body}>
+              Day-to-day news: ride plans, meeting spots, and weather calls. Check it before every
+              ride.
+            </dd>
+          </div>
+          <div class={card}>
+            <dt class={cardHeading}>Email</dt>
+            <dd class={body}>
+              Big announcements, like registration and kickoff meetings. Private details, like where
+              a meeting at a coach's house is, only go out by email.
+            </dd>
+          </div>
+          <div class={card}>
+            <dt class={cardHeading}>Google Calendar</dt>
+            <dd class={body}>
+              Every practice, race, and event, so it shows up on your phone. Until the link is up,
+              use the <a href={withBase('/schedule')} class={link}>schedule</a>.
+            </dd>
+          </div>
+        </dl>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <section aria-labelledby="who-to-ask-heading" class={card}>
+            <h3 id="who-to-ask-heading" class={cardHeading}>Who to ask</h3>
+            <ul class="text-flyers-iron mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+              <li>
+                Riding, groups, gear, and bike size: your rider's coach. Find them on the <a
+                  href={withBase('/coaches')}
+                  class={link}>coaches page</a
+                >.
+              </li>
+              <li>
+                Registration, costs, and safety concerns: email <a
+                  href={`mailto:${email}`}
+                  class={link}>{email}</a
+                >. Cost and safety requests stay private.
+              </li>
+            </ul>
+          </section>
+
+          <ComingSoon id="joining-slack-heading" title="Getting into Slack">
+            <!-- TODO(board): when families get the Slack invite, whether riders join too or only
+                 parents, which channels to join, and the Google Calendar subscribe link
+                 (siteConfig.integrations.googleCalendarEmbedUrl). -->
+            <p>
+              Invite links go out to registered families. Missing one? Email <a
+                href={`mailto:${email}`}
+                class={link}>{email}</a
+              >.
+            </p>
+          </ComingSoon>
+        </div>
+      </section>
+
+      <!-- 3. Training -->
+      <section id="training" aria-labelledby="training-heading" class="scroll-mt-28 space-y-6">
+        <div>
+          <h2 id="training-heading" class={sectionHeading}>How coaches train riders</h2>
+          <p class="text-flyers-charcoal mt-3 text-base leading-relaxed">
+            Riders train in small groups with volunteer coaches. Coaches teach one skill at a time
+            and move a rider on when they can do it well and calmly. Fitness comes from riding with
+            friends week after week. You don't need to be fast to start.
+          </p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-3">
+          {
+            xc && (
+              <section
+                aria-labelledby="training-xc-heading"
+                data-program={programTheme(xc.data.accentKey)}
+                class="border-t-program-accent rounded-2xl border border-t-4 border-neutral-200 bg-white p-5 shadow-xs"
+              >
+                <h3 id="training-xc-heading" class={cardHeading}>
+                  {xc.data.title}
+                </h3>
+                <ul class="text-flyers-iron mt-2 space-y-2 text-sm leading-relaxed">
+                  {(xc.data.groups ?? []).map((group) => (
+                    <li>
+                      <span class="text-flyers-slate-dark font-bold">{group.name}:</span>{' '}
+                      {group.summary}
+                    </li>
+                  ))}
+                </ul>
+                {xc.data.groupsNote && <p class={body}>{xc.data.groupsNote}</p>}
+              </section>
+            )
+          }
+          <section
+            aria-labelledby="training-enduro-heading"
+            data-program="enduro"
+            class="border-t-program-accent rounded-2xl border border-t-4 border-neutral-200 bg-white p-5 shadow-xs"
+          >
+            <h3 id="training-enduro-heading" class={cardHeading}>Flyers Enduro/Gravity</h3>
+            <p class={body}>
+              Control first. Riders work on braking, cornering, and line choice on easier ground
+              before they take on steeper trails, drops, and jumps. Race skills, like walking a
+              course and pacing several stages, are there for riders who want them.
+            </p>
+          </section>
+          <section
+            aria-labelledby="training-jr-heading"
+            data-program="jr"
+            class="border-t-program-accent rounded-2xl border border-t-4 border-neutral-200 bg-white p-5 shadow-xs"
+          >
+            <h3 id="training-jr-heading" class={cardHeading}>Jr. Flyers</h3>
+            <p class={body}>
+              Skill games and short drills, then real trail time. Kids are grouped by age and
+              comfort, and learn the ready position, braking, shifting, and trail manners.
+            </p>
+          </section>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <section aria-labelledby="coach-training-heading" class={card}>
+            <h3 id="coach-training-heading" class={cardHeading}>Who coaches</h3>
+            <p class={body}>
+              {siteConfig.coachScreening} Coaches follow the club's
+              <a href={withBase('/coaches/resources/skills-progression')} class={link}
+                >skills progression</a
+              > and <a href={withBase('/coaches/resources/ride-groups')} class={link}>ride group</a> guides.
+            </p>
+          </section>
+
+          <ComingSoon id="training-plans-heading" title="Training plans for racers">
+            <!-- TODO(board): what Flyers XC Comp training looks like outside practice (written plans?
+                 weekly hours? TrainingPeaks or Strava?), and whether Enduro/Gravity racers get one. -->
+            <p>
+              Flyers XC Comp adds structured training on top of practice. We'll post how that works,
+              and how much riding it asks for each week.
+            </p>
+          </ComingSoon>
+        </div>
+      </section>
+
+      <!-- 4. Rider expectations -->
+      <section
+        id="expectations"
+        aria-labelledby="expectations-heading"
+        class="scroll-mt-28 space-y-6"
+      >
+        <h2 id="expectations-heading" class={sectionHeading}>What we ask of riders</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          <section aria-labelledby="every-ride-heading" class={card}>
+            <h3 id="every-ride-heading" class={cardHeading}>Every ride</h3>
+            <ul class="text-flyers-iron mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+              <li>Wear a helmet that fits. No helmet, no ride.</li>
+              <li>
+                Do the <a href={withBase('/learn/pre-ride-check')} class={link}
+                  >two-minute bike check</a
+                > before you leave home.
+              </li>
+              <li>
+                Bring water, a snack, layers, and your <a
+                  href={withBase('/onboarding#handbook-gear-heading')}
+                  class={link}>program's gear</a
+                >.
+              </li>
+              <li>
+                Follow <a href={withBase('/learn/trail-etiquette')} class={link}>trail manners</a>:
+                yield to hikers, horses, and climbing riders, and skip muddy trails.
+              </li>
+            </ul>
+          </section>
+
+          <ComingSoon id="conduct-heading" title="Code of conduct">
+            <!-- TODO(board): the rider and parent code of conduct, and what happens if it's broken. -->
+            <p>
+              A short code of conduct for riders and parents, covering how we treat teammates,
+              coaches, and other trail users.
+            </p>
+          </ComingSoon>
+        </div>
+      </section>
+
+      <!-- 5. Safety -->
+      <section id="safety" aria-labelledby="ops-safety-heading" class="scroll-mt-28">
+        <div class={card}>
+          <h2 id="ops-safety-heading" class={sectionHeading}>Safety on every ride</h2>
+          <ul class="text-flyers-iron mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+            <li>No coach or volunteer is ever alone one-on-one with a rider.</li>
+            <li>Coaches use an emergency action plan for each place we ride.</li>
+            <li>We follow national concussion guidelines for when a rider can come back.</li>
+          </ul>
+          <!-- TODO(board): what coaches do after a crash and how parents are contacted. -->
+          <p class="mt-4 text-sm">
+            <a href={withBase('/safety')} class={link}>How we keep riders safe</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- 6. Families -->
+      <section id="families" aria-labelledby="families-heading" class="scroll-mt-28 space-y-6">
+        <h2 id="families-heading" class={sectionHeading}>What families do</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          <section aria-labelledby="pitch-in-heading" class={card}>
+            <h3 id="pitch-in-heading" class={cardHeading}>Pitch in</h3>
+            <p class={body}>
+              Every coach and ride leader is a volunteer, and most are parents. Sweep a ride, help
+              at the race tent, or join a trail day. You don't need to be fast.
+            </p>
+            <p class="mt-3 text-sm">
+              <a href={withBase('/volunteer')} class={link}>Ways to volunteer</a>
+            </p>
+          </section>
+
+          <ComingSoon id="drop-off-heading" title="Drop-off and pickup">
+            <!-- TODO(board): whether parents stay for practice or can drop off (and from what age),
+                 how early to arrive, and the pickup plan. -->
+            <p>Whether you stay for practice or drop off, and when to be back for pickup.</p>
+          </ComingSoon>
+
+          <section aria-labelledby="costs-heading" class={`${card} md:col-span-2`}>
+            <h3 id="costs-heading" class={cardHeading}>Costs and refunds</h3>
+            <p class={body}>
+              {siteConfig.refundPolicy} Race entries, travel, and kits are extra, and racing is optional.
+              <a href={withBase('/scholarships')} class={link}>Ask about help with costs</a>.
+            </p>
+          </section>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

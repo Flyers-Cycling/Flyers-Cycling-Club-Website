@@ -13,6 +13,7 @@ const EXPECTED_HTML_FILES = [
   'board/index.html',
   'brand/index.html',
   'onboarding/index.html',
+  'how-we-operate/index.html',
   'winter-camp/index.html',
   'faq/index.html',
   'schedule/index.html',

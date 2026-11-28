@@ -140,3 +140,8 @@ Open facts the site needs. Resolve one, update the fact in its home ([source-of-
 - [ ] Signature ride dates set (Randall, Nov 22 2026): Winter Classic Jan 23, Good Water Rim Feb 20, Antelope Island Mar 13, White Rim Spring Classic Apr 17. Start times still needed.
 - [x] Jr. Flyers brand color: Youth Blue #00adef, matched to its logo. Its own Junior Flyers logo arrived Nov 2026 (on the Jr. Flyers page and /brand).
 - [ ] Logo source files
+- [ ] How we operate page (Nov 28, 2026): Slack invite timing, whether riders join Slack or only parents, and which channels
+- [ ] How we operate page: which races coaches and the team tent go to
+- [ ] How we operate page: Flyers XC Comp training plans outside practice (and any for Enduro/Gravity racers)
+- [ ] How we operate page: the rider and parent code of conduct
+- [ ] How we operate page: drop-off and pickup (do parents stay, from what age can they drop off)
