@@ -19,7 +19,13 @@ const heading = 'font-display text-flyers-slate-dark text-2xl font-black trackin
   description="How Flyers Cycling Club works for families: Slack and email, weather calls, what to bring, safety, and where to get help."
 >
   <PageHero eyebrow="New families" title="Parent handbook">
-    <p>How the season works once you've registered. Keep this page handy.</p>
+    <p>
+      What to do once you've registered. Keep this page handy. For practices, training, and how the
+      programs run, see <a
+        href={withBase('/how-we-operate')}
+        class="text-flyers-gold font-bold underline">how we operate</a
+      >.
+    </p>
   </PageHero>
 
   <div class="py-14 sm:py-16">
@@ -116,6 +122,7 @@ const heading = 'font-display text-flyers-slate-dark text-2xl font-black trackin
       <section aria-labelledby="handbook-more-heading" class={card}>
         <h2 id="handbook-more-heading" class={heading}>Good to know</h2>
         <ul class="mt-2 space-y-2 text-sm">
+          <li><a href={withBase('/how-we-operate')} class={link}>How we operate</a></li>
           <li><a href={withBase('/safety')} class={link}>How we keep riders safe</a></li>
           <li><a href={withBase('/scholarships')} class={link}>Help with costs</a></li>
           <li><a href={withBase('/volunteer')} class={link}>Ways to volunteer</a></li>
