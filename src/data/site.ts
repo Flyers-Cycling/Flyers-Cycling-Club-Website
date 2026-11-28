@@ -170,6 +170,9 @@ export const siteConfig = {
         'Optional Flyers jerseys and Alpine Thermal layers, made by Volt Cyclewear. The store is open Dec 1 to Dec 15, so kits arrive before spring.',
     },
     googleCalendarEmbedUrl: '',
+    // Randall's TrainingPeaks coach link (Nov 28, 2026). Flyers XC Comp riders make a free
+    // TrainingPeaks account, then use this link to connect to their coach.
+    trainingPeaksCoachUrl: 'https://home.trainingpeaks.com/attachtocoach?sharedKey=USTVRL4FPN4FG',
     sponsorFormEndpoint: import.meta.env.PUBLIC_SPONSOR_FORM_ENDPOINT || '',
   },
   socials: [
