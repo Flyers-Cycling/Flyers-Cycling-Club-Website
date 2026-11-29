@@ -11,7 +11,7 @@ Status key: **Confirmed** (by Randall or the board, with the date), **Needs boar
 | Club name, legal entity       | `siteConfig.name`, `siteConfig.legalEntity`          | Confirmed                                                             |
 | Mission and focus areas       | `siteConfig.mission`                                 | Confirmed (Randall, Nov 2026)                                         |
 | EIN                           | `siteConfig.einPlaceholder`                          | Needs board                                                           |
-| Contact email                 | `siteConfig.contact`                                 | Confirmed (old domain, keep until the new domain is live)             |
+| Contact email                 | `siteConfig.contact`                                 | Confirmed: info@flyerscycling.org (Randall, Nov 28 2026)              |
 | Socials                       | `siteConfig.socials`                                 | Needs board (only @flyers_xc listed)                                  |
 | School teams riders come from | `siteConfig.nicaPartners`                            | Needs board: which are formal partners                                |
 | Brand colors and fonts        | `src/styles/global.css` (see [brand.md](./brand.md)) | Confirmed: XC red, Enduro/Gravity pink, Jr. Flyers blue (Nov 21 2026) |

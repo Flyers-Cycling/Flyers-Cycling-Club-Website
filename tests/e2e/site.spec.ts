@@ -134,10 +134,7 @@ test.describe('Flyers Cycling Club — Navigation, Workflows & Accessibility', (
     const status = page.locator('#sponsor-form-status');
     await expect(status).toBeVisible();
     await expect(status).toContainText('Eagle Mountain Trail Co');
-    await expect(status.locator('a')).toHaveAttribute(
-      'href',
-      /^mailto:info@lakemountainflyers\.com/,
-    );
+    await expect(status.locator('a')).toHaveAttribute('href', /^mailto:info@flyerscycling\.org/);
   });
 
   test('Schedule filter narrows events by program', async ({ page }) => {

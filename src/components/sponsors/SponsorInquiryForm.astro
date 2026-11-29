@@ -391,7 +391,7 @@ const sortedTiers = [...tiers].sort((a, b) => a.data.order - b.data.order);
       };
 
       const endpoint = form.dataset.endpoint || '';
-      const recipient = form.dataset.recipient || 'info@lakemountainflyers.com';
+      const recipient = form.dataset.recipient || 'info@flyerscycling.org';
       const mailtoHref = buildSponsorInquiryMailto(payload, recipient);
 
       if (endpoint && submitBtn) {

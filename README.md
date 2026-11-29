@@ -74,9 +74,9 @@ Coaches and board members can update seasonal details by editing human-readable 
      - **Webhook:** turn on **Incoming Webhooks** for the app, add one for the channel, and save its URL as the secret `SLACK_PREVIEW_WEBHOOK_URL`.
      - To test, go to **Actions -> Slack preview link -> Run workflow**. It sends a test message to the channel.
      - Until one of these is set, the workflow runs and skips the Slack step.
-3. **Custom Domain & Legacy Redirects (`lakemountainflyers.com` & `flyersxc.com`)**:
-   - Copy `public/CNAME.example` to `public/CNAME` containing your primary custom domain (e.g., `www.flyerscycling.org` or `www.lakemountainflyers.com`).
+3. **Custom Domain & Legacy Redirects (`flyerscycling.com`, `lakemountainflyers.com` & `flyersxc.com`)**:
+   - Copy `public/CNAME.example` to `public/CNAME` containing the primary custom domain, `www.flyerscycling.org`.
    - Point your primary domain DNS `CNAME` (`www`) and `A`/`AAAA` apex records to GitHub Pages (or Cloudflare DNS).
-   - Configure 301 permanent redirects at your DNS registrar / Cloudflare Rules from secondary domains (`flyersxc.com`, `lakemountainflyers.com`) to the unified domain so existing bookmarks and search rankings carry over seamlessly.
+   - Configure 301 permanent redirects at your DNS registrar / Cloudflare Rules from the old domains (`flyerscycling.com`, `lakemountainflyers.com`, `flyersxc.com`) to `www.flyerscycling.org` so existing bookmarks and search rankings carry over seamlessly.
 4. **AWS S3 + CloudFront (Optional Future Migration)**:
    - Run `SITE_URL=https://www.flyerscycling.org pnpm build` and sync `./dist` to your S3 bucket (`aws s3 sync dist/ s3://<bucket> --delete`).

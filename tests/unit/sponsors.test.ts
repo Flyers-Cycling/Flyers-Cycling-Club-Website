@@ -74,10 +74,10 @@ describe('buildSponsorInquiryMailto', () => {
         supportType: 'Check or ACH',
         notes: 'Happy to host packet pickup!',
       },
-      'info@lakemountainflyers.com',
+      'info@flyerscycling.org',
     );
 
-    expect(href.startsWith('mailto:info@lakemountainflyers.com?')).toBe(true);
+    expect(href.startsWith('mailto:info@flyerscycling.org?')).toBe(true);
     expect(href).not.toContain('+');
     expect(decodeURIComponent(href)).toContain('Eagle Mountain Cycles');
     expect(decodeURIComponent(href)).toContain('Flyers Enduro/Gravity Spotlight');
