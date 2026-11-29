@@ -57,13 +57,13 @@ One file each in `src/content/programs/`: `xc.md`, `enduro.md`, `jr-flyers.md`. 
 
 ## Events and communications
 
-| Fact                        | Where to edit                                       | Status                                                                                            |
-| --------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Club events                 | `src/content/events/`                               | Kickoff and first ride Jan 2, 2027 confirmed (Dec 19 meeting canceled); time and trailhead needed |
-| Winter camp                 | `src/data/winter-camp.ts`                           | Registration link and BLM permit needed                                                           |
-| Google Calendar embed       | `siteConfig.integrations.googleCalendarEmbedUrl`    | Needs board                                                                                       |
-| Slack invite, email sign-up | `src/pages/onboarding.astro` (move to `siteConfig`) | Needs board                                                                                       |
-| News posts                  | `src/content/updates/`                              | Confirmed per post                                                                                |
+| Fact                        | Where to edit                                        | Status                                                                                            |
+| --------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Club events                 | `src/content/events/`                                | Kickoff and first ride Jan 2, 2027 confirmed (Dec 19 meeting canceled); time and trailhead needed |
+| Winter camp                 | `src/data/winter-camp.ts`                            | Registration link and BLM permit needed                                                           |
+| Google Calendar add link    | `siteConfig.integrations.googleCalendarSubscribeUrl` | Confirmed (Randall, Nov 28 2026). Embed link needs the calendar to be public                      |
+| Slack invite, email sign-up | `src/pages/onboarding.astro` (move to `siteConfig`)  | Needs board                                                                                       |
+| News posts                  | `src/content/updates/`                               | Confirmed per post                                                                                |
 
 ## Money
 

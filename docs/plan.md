@@ -39,8 +39,8 @@ A site a parent can trust in 2 minutes on a phone, and a member can use every we
 - [x] Paste the XC and Enduro/Gravity form links into `siteConfig.registration.forms` (skill: `update-registration-links`). In since Nov 22; they go live on `opensDate` with the daily rebuild.
 - [ ] Kickoff and first ride (Jan 2) time and trailhead (skill: `manage-events`)
 - [x] Real Zeffy donate link, so the Donate button works
-- [ ] Slack invite, email sign-up, and Google Calendar links on New Families
-- [ ] Google Calendar embed on Schedule
+- [ ] Slack invite and email sign-up links on New Families. The Google Calendar add link is in (Randall, Nov 28 2026).
+- [ ] Google Calendar embed on Schedule (the schedule links to the calendar; an embed needs the calendar to be public)
 - [ ] Update README.md, which still describes the old program ages and "U23"
 - [ ] Decide on the custom domain (www.flyerscycling.org) and rename `public/CNAME.example`
 
