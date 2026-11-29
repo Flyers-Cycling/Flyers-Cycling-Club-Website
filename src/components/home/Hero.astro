@@ -6,9 +6,12 @@ import {
   registrationClosesLabel,
   registrationOpensLabel,
 } from '../../lib/registration';
+import { kitStoreClosesLabel, kitStoreOpen } from '../../lib/kitStore';
 import { withBase } from '../../lib/urls';
 
 const registrationOpen = anyRegistrationOpen();
+const kitOpen = kitStoreOpen();
+const kitStoreUrl = siteConfig.integrations.voltKitStore.url;
 const xcCloses = registrationClosesLabel();
 const xcClosed = registrationClosed('xc');
 const photo = siteConfig.homePhoto;
@@ -110,6 +113,21 @@ const season = siteConfig.registration.season;
           Flyers XC and Flyers Enduro/Gravity each have a sign-up form. Riders can join both. Jr. Flyers
           opens later.
         </p>
+        {
+          kitOpen && (
+            <p class="mt-2 text-sm text-white/85">
+              The team kit store is open until {kitStoreClosesLabel()}.{' '}
+              <a
+                href={kitStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-flyers-gold font-bold underline"
+              >
+                Order your kit
+              </a>
+            </p>
+          )
+        }
       </div>
       <a
         href={withBase('/register')}

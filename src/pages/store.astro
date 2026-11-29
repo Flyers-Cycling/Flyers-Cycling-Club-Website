@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../data/site';
 import { formatPostDate } from '../lib/dates';
 import { isPlaceholderUrl } from '../lib/urls';
+import { kitStoreClosesLabel, kitStoreOpen } from '../lib/kitStore';
 
 // Until the real Zeffy shop link is set, send families to email instead of a bare zeffy.com page.
 const shopReady = !isPlaceholderUrl(siteConfig.integrations.zeffyShopUrl);
@@ -11,8 +12,9 @@ const shopHref = shopReady
   ? siteConfig.integrations.zeffyShopUrl
   : `mailto:${siteConfig.contact.email}?subject=Club%20shop%20order`;
 
-// Same for the Volt kit store: until it has its own link, email us instead of the old site's home page.
-const kitReady = !isPlaceholderUrl(siteConfig.integrations.voltKitStore.url);
+// The Volt kit store link shows while orders are open. After the close date, email us instead.
+const kitReady = kitStoreOpen();
+const kitCloses = kitStoreClosesLabel();
 const kitHref = kitReady
   ? siteConfig.integrations.voltKitStore.url
   : `mailto:${siteConfig.contact.email}?subject=Team%20kit%20order`;
@@ -73,7 +75,7 @@ const renderedUpdates = await Promise.all(
               <span
                 class="border-flyers-gold bg-flyers-gold-light text-flyers-gold-ink rounded-full border px-3 py-1 text-xs font-bold"
               >
-                {siteConfig.integrations.voltKitStore.windowLabel}
+                {kitReady ? `Open now, order by ${kitCloses}` : 'Orders closed'}
               </span>
             </div>
             <h3
@@ -107,7 +109,7 @@ const renderedUpdates = await Promise.all(
               rel={kitReady ? 'noopener noreferrer' : undefined}
               class="bg-flyers-slate hover:bg-flyers-slate-dark font-display inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-2.5 text-base font-extrabold tracking-wider text-white uppercase transition"
             >
-              {kitReady ? 'See kit order details' : 'Email us about kits'} &rarr;
+              {kitReady ? 'Order your kit' : 'Email us about kits'} &rarr;
             </a>
           </div>
         </article>

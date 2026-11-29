@@ -72,7 +72,7 @@ One file each in `src/content/programs/`: `xc.md`, `enduro.md`, `jr-flyers.md`. 
 | Donate, sponsor, shop links | `siteConfig.integrations.zeffy*Url`    | Needs board: all are the bare zeffy.com link     |
 | Sponsor tiers and perks     | `src/content/tiers/`                   | Needs board: confirm each perk will be delivered |
 | Sponsors                    | `src/content/sponsors/`                | Confirmed                                        |
-| Kit store                   | `siteConfig.integrations.voltKitStore` | Open Dec 1–15 confirmed. Needs board: Volt URL   |
+| Kit store                   | `siteConfig.integrations.voltKitStore` | Open now through Dec 15. URL confirmed Nov 28    |
 | Fee summary line            | `siteConfig.feePhilosophy`             | Check it matches the program fees                |
 
 ## When a fact changes
