@@ -23,9 +23,9 @@ export const winterCamp = {
   /** Flat price for riders and adults alike. No deposit (Randall, Nov 28, 2026). */
   pricePerPerson: 185,
 
-  // TODO(board): add the real registration link (Zeffy or similar) when it's ready.
-  // Leave this empty until then; the page shows "registration opens soon".
-  registrationUrl: '',
+  // Camp Zeffy form (Randall, Nov 28, 2026). Families can also pay for camp during their
+  // Flyers XC or Flyers Enduro/Gravity registration.
+  registrationUrl: 'https://www.zeffy.com/en-US/ticketing/annual-flyers-camp',
 
   budget: {
     fixedCosts: [
