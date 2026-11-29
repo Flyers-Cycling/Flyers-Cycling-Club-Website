@@ -15,7 +15,7 @@ Events show on `/schedule`, the home page "Coming up" list (next 3), and matchin
 ## Fields
 
 ```yaml
-title: Winter kickoff ride # short, sentence case
+title: Kickoff and first ride # short, sentence case
 startDate: '2027-01-02' # ISO date, quoted
 endDate: '2027-01-03' # optional, for multi-day events
 timeLabel: Saturday · 10:00 AM – 12:00 PM # or "Time and trailhead coming soon"

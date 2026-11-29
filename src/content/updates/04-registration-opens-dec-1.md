@@ -10,4 +10,4 @@ Registration for the 2027 Flyers XC and Flyers Enduro/Gravity season opens **Tue
 
 Riders can join more than one program, like Flyers Enduro/Gravity plus Flyers XC. Riders need to be 10 or older for Flyers Enduro/Gravity.
 
-The season starts with our winter kickoff ride on Sat, Jan 2.
+The season starts with our kickoff and first ride on Sat, Jan 2.
