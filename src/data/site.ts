@@ -164,6 +164,8 @@ export const siteConfig = {
       // Randall (Nov 28, 2026): the store is open now and closes Dec 22. The day after that,
       // the site stops showing the order buttons on its own.
       closesDate: '2026-12-22',
+      // Randall (Nov 29, 2026): the home page kit banner starts on Dec 1, with registration.
+      homeBannerStartsDate: '2026-12-01',
       url: 'https://voltcyclewear.com/pages/lake-mountain-flyers',
       notes:
         'Optional Flyers jerseys and Alpine Thermal layers, made by Volt Cyclewear. Order by Dec 22 so kits arrive before spring.',

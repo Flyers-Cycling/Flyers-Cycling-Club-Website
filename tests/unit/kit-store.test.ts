@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { kitStoreClosesLabel, kitStoreOpen } from '../../src/lib/kitStore';
+import { kitBannerVisible, kitStoreClosesLabel, kitStoreOpen } from '../../src/lib/kitStore';
 
 const store = { url: 'https://example.org/flyers-kits', closesDate: '2026-12-15' };
 
@@ -17,6 +17,17 @@ describe('kitStoreOpen', () => {
 
   it('stays open with no close date', () => {
     expect(kitStoreOpen('2027-06-01', { ...store, closesDate: '' })).toBe(true);
+  });
+});
+
+describe('kitBannerVisible', () => {
+  const withBanner = { ...store, homeBannerStartsDate: '2026-12-01' };
+
+  it('waits for the banner start date and hides after the close date', () => {
+    expect(kitBannerVisible('2026-11-30', withBanner)).toBe(false);
+    expect(kitBannerVisible('2026-12-01', withBanner)).toBe(true);
+    expect(kitBannerVisible('2026-12-15', withBanner)).toBe(true);
+    expect(kitBannerVisible('2026-12-16', withBanner)).toBe(false);
   });
 });
 
