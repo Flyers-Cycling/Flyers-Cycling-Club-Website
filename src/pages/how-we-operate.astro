@@ -134,10 +134,10 @@ const sectionLinks = [
           <section aria-labelledby="events-heading" class={card}>
             <h3 id="events-heading" class={cardHeading}>Club events</h3>
             <p class={body}>
-              Flyers XC opens its season with a kickoff meeting for riders and parents, then a few
-              long signature rides, like the Winter Classic and the White Rim. Winter camp in St.
-              George is over MLK weekend. Riders and families also join trail days to look after the
-              trails we ride.
+              Flyers XC opens its season with a kickoff and first ride for riders and parents, then
+              a few long signature rides, like the Winter Classic and the White Rim. Winter camp in
+              St. George is over MLK weekend. Riders and families also join trail days to look after
+              the trails we ride.
             </p>
             {
               nextEvents.length > 0 && (
@@ -194,15 +194,19 @@ const sectionLinks = [
           <div class={card}>
             <dt class={cardHeading}>Email</dt>
             <dd class={body}>
-              Big announcements, like registration and kickoff meetings. Private details, like where
-              a meeting at a coach's house is, only go out by email.
+              Big announcements, like registration and the season kickoff. Private details, like a
+              home address, only go out by email.
             </dd>
           </div>
           <div class={card}>
             <dt class={cardHeading}>Google Calendar</dt>
             <dd class={body}>
-              Every practice, race, and event, so it shows up on your phone. Until the link is up,
-              use the <a href={withBase('/schedule')} class={link}>schedule</a>.
+              Every practice, race, and event, so it shows up on your phone. <a
+                href={siteConfig.integrations.googleCalendarSubscribeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={link}>Add the club calendar</a
+              >.
             </dd>
           </div>
         </dl>
@@ -228,8 +232,7 @@ const sectionLinks = [
 
           <section aria-labelledby="joining-slack-heading" class={card}>
             <h3 id="joining-slack-heading" class={cardHeading}>Getting into Slack</h3>
-            <!-- Confirmed by Randall (Nov 28, 2026). TODO(board): which channels to join, and the
-                 Google Calendar subscribe link (siteConfig.integrations.googleCalendarEmbedUrl). -->
+            <!-- Confirmed by Randall (Nov 28, 2026). TODO(board): which channels to join. -->
             <p class={body}>
               We send the Slack invite right after registration closes. Riders and parents both
               join. No invite a few days after registration closes? Email <a

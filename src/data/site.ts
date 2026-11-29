@@ -51,11 +51,11 @@ export const siteConfig = {
       xc: '2026-12-15',
       enduro: '',
     } as Record<'xc' | 'enduro', string>,
-    // Links from Randall (Nov 22, 2026). They stay hidden until opensDate (Utah time), then the
+    // Links from Randall (Nov 22, 2026; new Flyers XC form Nov 28, 2026). They stay hidden until opensDate (Utah time), then the
     // daily rebuild turns every Register button on. While a link is empty or it's before
     // opensDate, that program's buttons say "Registration opens Dec 1" and go to /register.
     forms: {
-      xc: 'https://www.zeffy.com/en-US/ticketing/flyers-xc-registration' as string,
+      xc: 'https://www.zeffy.com/en-US/ticketing/flyers-xc-registration-2' as string,
       enduro: 'https://www.zeffy.com/en-US/ticketing/flyers-enduro-registration' as string,
     },
   },
@@ -169,6 +169,12 @@ export const siteConfig = {
       notes:
         'Optional Flyers jerseys and Alpine Thermal layers, made by Volt Cyclewear. The store is open Dec 1 to Dec 15, so kits arrive before spring.',
     },
+    // Club Google Calendar add link from Randall (Nov 28, 2026). Opens Google Calendar and
+    // offers to add the club calendar.
+    googleCalendarSubscribeUrl:
+      'https://calendar.google.com/calendar/u/0?cid=ZTNmOWRkNjVjYWJjNDE3NGFhYmZhOWFlM2E2OGM2OTA4MDI2ZjA4MzIyZDUzMGM5ZWQ4OTczNzM1MDYzNWM2YkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t',
+    // TODO(board): an embed link (calendar.google.com/calendar/embed?src=...) once the calendar
+    // is confirmed public. Leave empty until then, or the schedule shows a "no access" box.
     googleCalendarEmbedUrl: '',
     // Randall's TrainingPeaks coach link (Nov 28, 2026). Flyers XC Comp riders make a free
     // TrainingPeaks account, then use this link to connect to their coach.
@@ -179,6 +185,11 @@ export const siteConfig = {
     {
       label: 'Instagram (@flyers_xc)',
       href: 'https://www.instagram.com/flyers_xc/',
+    },
+    {
+      // Randall (Nov 28, 2026).
+      label: 'Strava club (Flyers XC)',
+      href: 'https://www.strava.com/clubs/flyers-xc',
     },
   ],
   // Old domains that should 301 to flyerscycling.org.

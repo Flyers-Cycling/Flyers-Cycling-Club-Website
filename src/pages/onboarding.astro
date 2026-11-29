@@ -47,15 +47,16 @@ const heading = 'font-display text-flyers-slate-dark text-2xl font-black trackin
           <div>
             <dt class="text-flyers-slate-dark font-extrabold">Google Calendar</dt>
             <dd class="text-flyers-iron mt-1 leading-relaxed">
-              Rides and events. Until the link is up, use the <a
-                href={withBase('/schedule')}
-                class={link}>schedule</a
+              Rides and events, on your phone. <a
+                href={siteConfig.integrations.googleCalendarSubscribeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={link}>Add the club calendar</a
               >.
             </dd>
           </div>
         </dl>
-        <!-- TODO(board): add the Slack invite, email sign-up, and Google Calendar links
-             (calendar: siteConfig.integrations.googleCalendarEmbedUrl). -->
+        <!-- TODO(board): add the Slack invite and email sign-up links. -->
         <p class="text-flyers-iron mt-4 text-xs leading-relaxed">
           Invite and sign-up links go out to registered families. Missing one? Email <a
             href={`mailto:${email}`}
