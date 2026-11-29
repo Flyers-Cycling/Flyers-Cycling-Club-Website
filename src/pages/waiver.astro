@@ -4,7 +4,7 @@ import PageHero from '../components/layout/PageHero.astro';
 import { siteConfig } from '../data/site';
 import { withBase } from '../lib/urls';
 
-// Approved by Randall (Nov 28, 2026). Families agree to it with required questions in each Zeffy
+// Approved by Randall (Nov 28, 2026) as a draft in review. Families agree to it with required questions in each Zeffy
 // registration form, so keep this URL stable. When the text changes, update `updated` below so
 // families can tell which version they agreed to.
 // Signed copies, rider details, and health info live in Zeffy only. Never put them in this repo.
@@ -51,6 +51,23 @@ const sectionLinks = [
 
   <div class="py-14 sm:py-16">
     <div class="mx-auto max-w-3xl space-y-8 px-4 sm:px-6 lg:px-8">
+      <!-- Randall (Nov 28, 2026): show this until the review is done and the text is final. -->
+      <aside
+        aria-labelledby="draft-notice-heading"
+        class="border-flyers-gold bg-flyers-gold-light rounded-2xl border-2 p-6"
+      >
+        <h2 id="draft-notice-heading" class="text-flyers-slate-dark text-lg font-extrabold">
+          Draft: in review
+        </h2>
+        <p class="text-flyers-charcoal mt-2 text-base leading-relaxed">
+          This waiver is still being reviewed and may change before it's final. We'll post the final
+          version on this page. Questions? Email <a
+            href={`mailto:${email}?subject=Waiver%20question`}
+            class="text-flyers-red-deep font-bold underline">{email}</a
+          >.
+        </p>
+      </aside>
+
       <nav aria-label="On this page">
         <ul class="flex flex-wrap gap-2">
           {
