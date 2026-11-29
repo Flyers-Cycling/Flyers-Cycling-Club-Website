@@ -29,7 +29,7 @@ A review of the Flyers Cycling Club site at commit `cedc076`, compared against p
 ### 3. Placeholder data looks real
 
 - 17 links point to the bare `https://www.zeffy.com/`, including the main registration buttons. Families who click "Register" land on Zeffy's homepage.
-- The Google Calendar embed is empty. The Volt store URL points to the legacy domain.
+- The Google Calendar embed is empty. (The Volt store link is fixed.)
 - "Open slot" sponsor entries render in the sponsor grid next to real sponsors, and "Lake Mountain Trails Coalition" needs confirmation.
 - Two updates are dated after today (2026-11-15 and 2026-12-05).
 

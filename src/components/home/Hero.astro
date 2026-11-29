@@ -6,9 +6,12 @@ import {
   registrationClosesLabel,
   registrationOpensLabel,
 } from '../../lib/registration';
+import { kitBannerVisible, kitStoreClosesLabel } from '../../lib/kitStore';
 import { withBase } from '../../lib/urls';
 
 const registrationOpen = anyRegistrationOpen();
+const kitBanner = kitBannerVisible();
+const kitStoreUrl = siteConfig.integrations.voltKitStore.url;
 const xcCloses = registrationClosesLabel();
 const xcClosed = registrationClosed('xc');
 const photo = siteConfig.homePhoto;
@@ -118,5 +121,35 @@ const season = siteConfig.registration.season;
         {registrationOpen ? 'Register now' : 'How registration works'} &rarr;
       </a>
     </aside>
+    {
+      kitBanner && (
+        <aside
+          aria-labelledby="kit-announcement-heading"
+          class="border-t-flyers-red bg-flyers-slate-dark/85 mt-4 flex flex-col gap-4 rounded-2xl border border-t-4 border-white/15 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+        >
+          <div>
+            <h2
+              id="kit-announcement-heading"
+              class="font-display text-2xl font-black tracking-wide text-white uppercase sm:text-3xl"
+            >
+              The team kit store is open
+            </h2>
+            <p class="mt-1 text-sm text-white/85">
+              Order Flyers jerseys and Alpine Thermal layers from{' '}
+              {siteConfig.integrations.voltKitStore.vendor} by {kitStoreClosesLabel()}. Kits are
+              optional.
+            </p>
+          </div>
+          <a
+            href={kitStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-flyers-red hover:bg-flyers-red-bright inline-flex min-h-12 shrink-0 items-center justify-center rounded-xl px-5 py-3 text-base font-extrabold text-white transition"
+          >
+            Order your kit &rarr;
+          </a>
+        </aside>
+      )
+    }
   </div>
 </section>

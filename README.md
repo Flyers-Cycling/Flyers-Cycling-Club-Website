@@ -49,15 +49,15 @@ pnpm test:e2e
 
 Coaches and board members can update seasonal details by editing human-readable files in `src/content/` and `src/data/site.ts` (see [CONTRIBUTING.md](./CONTRIBUTING.md) for step-by-step instructions):
 
-| What You Want to Update                                                     | File Location                                   |
-| :-------------------------------------------------------------------------- | :---------------------------------------------- |
-| **Open / close program registration or update fees/schedules**              | `src/content/programs/{xc,enduro,jr-flyers}.md` |
-| **Add or update a club/program sponsor**                                    | `src/content/sponsors/*.yaml`                   |
-| **Adjust sponsorship tier pricing or perks (updates web + PDF prospectus)** | `src/content/tiers/*.yaml`                      |
-| **Add a practice kickoff, clinic, race date, or trail workday**             | `src/content/events/*.yaml`                     |
-| **Add or edit a Parent/Rider FAQ**                                          | `src/content/faqs/*.yaml`                       |
-| **Post a club announcement or kit-store notice**                            | `src/content/updates/*.md`                      |
-| **Update Zeffy links, Volt kit store window, or Google Calendar URL**       | `src/data/site.ts`                              |
+| What You Want to Update                                                            | File Location                                   |
+| :--------------------------------------------------------------------------------- | :---------------------------------------------- |
+| **Open / close program registration or update fees/schedules**                     | `src/content/programs/{xc,enduro,jr-flyers}.md` |
+| **Add or update a club/program sponsor**                                           | `src/content/sponsors/*.yaml`                   |
+| **Adjust sponsorship tier pricing or perks (updates web + PDF prospectus)**        | `src/content/tiers/*.yaml`                      |
+| **Add a practice kickoff, clinic, race date, or trail workday**                    | `src/content/events/*.yaml`                     |
+| **Add or edit a Parent/Rider FAQ**                                                 | `src/content/faqs/*.yaml`                       |
+| **Post a club announcement or kit-store notice**                                   | `src/content/updates/*.md`                      |
+| **Update Zeffy links, Volt kit store link and close date, or Google Calendar URL** | `src/data/site.ts`                              |
 
 ---
 
