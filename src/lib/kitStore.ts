@@ -14,7 +14,7 @@ export function kitStoreOpen(
   return !store.closesDate || today <= store.closesDate;
 }
 
-/** "Tue, Dec 15": the last day to order, without the year, or '' if not set. */
+/** "Tue, Dec 22": the last day to order, without the year, or '' if not set. */
 export function kitStoreClosesLabel(
   closesDate: string = siteConfig.integrations.voltKitStore.closesDate,
 ): string {

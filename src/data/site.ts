@@ -161,12 +161,12 @@ export const siteConfig = {
     zeffyShopUrl: 'https://www.zeffy.com/',
     voltKitStore: {
       vendor: 'Volt Cyclewear',
-      // Randall (Nov 28, 2026): the store is open now. The Dec 15 close date was confirmed on
-      // Nov 22, 2026. The day after it, the site stops showing the order button on its own.
-      closesDate: '2026-12-15',
+      // Randall (Nov 28, 2026): the store is open now and closes Dec 22. The day after that,
+      // the site stops showing the order buttons on its own.
+      closesDate: '2026-12-22',
       url: 'https://voltcyclewear.com/pages/lake-mountain-flyers',
       notes:
-        'Optional Flyers jerseys and Alpine Thermal layers, made by Volt Cyclewear. Order by Dec 15 so kits arrive before spring.',
+        'Optional Flyers jerseys and Alpine Thermal layers, made by Volt Cyclewear. Order by Dec 22 so kits arrive before spring.',
     },
     // Club Google Calendar add link from Randall (Nov 28, 2026). Opens Google Calendar and
     // offers to add the club calendar.
