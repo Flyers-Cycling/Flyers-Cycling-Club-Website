@@ -173,9 +173,9 @@ export const siteConfig = {
     // offers to add the club calendar.
     googleCalendarSubscribeUrl:
       'https://calendar.google.com/calendar/u/0?cid=ZTNmOWRkNjVjYWJjNDE3NGFhYmZhOWFlM2E2OGM2OTA4MDI2ZjA4MzIyZDUzMGM5ZWQ4OTczNzM1MDYzNWM2YkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t',
-    // TODO(board): an embed link (calendar.google.com/calendar/embed?src=...) once the calendar
-    // is confirmed public. Leave empty until then, or the schedule shows a "no access" box.
-    googleCalendarEmbedUrl: '',
+    // The same calendar, embedded on /schedule. Randall confirmed it's public (Nov 28, 2026).
+    googleCalendarEmbedUrl:
+      'https://calendar.google.com/calendar/embed?src=e3f9dd65cabc4174aabfa9ae3a68c6908026f08322d530c9ed89737350635c6b%40group.calendar.google.com&ctz=America%2FDenver',
     // Randall's TrainingPeaks coach link (Nov 28, 2026). Flyers XC Comp riders make a free
     // TrainingPeaks account, then use this link to connect to their coach.
     trainingPeaksCoachUrl: 'https://home.trainingpeaks.com/attachtocoach?sharedKey=USTVRL4FPN4FG',

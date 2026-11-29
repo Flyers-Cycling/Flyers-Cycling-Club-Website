@@ -21,9 +21,9 @@ describe('camp budget', () => {
     expect(prices).toEqual([185, 195, 210, 230]);
   });
 
-  it('stays under the advertised maximum at the planned rider count', () => {
-    expect(campPricePerPerson(winterCamp.budget, winterCamp.plannedRiders)).toBeLessThanOrEqual(
-      winterCamp.maxPricePerPerson,
+  it('covers the planned budget at the flat price for the planned headcount', () => {
+    expect(campPricePerPerson(winterCamp.budget, winterCampHeadcount)).toBeLessThanOrEqual(
+      winterCamp.pricePerPerson,
     );
   });
 

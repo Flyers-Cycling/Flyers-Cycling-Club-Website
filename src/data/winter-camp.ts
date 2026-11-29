@@ -1,6 +1,6 @@
 // Facts for the winter camp page (/winter-camp). Change camp details here, not in the page.
 // The budget below is the board's planning estimate and isn't shown on the page; the page
-// shows only maxPricePerPerson.
+// shows only pricePerPerson.
 // Costs are the club's planning estimates, not quotes. Food assumes a volunteer cook crew
 // buying in bulk: about $4 per breakfast, $6 per trail lunch, $10 per dinner, and $6 a day
 // for snacks and electrolytes, plus 10% for big appetites.
@@ -20,12 +20,8 @@ export const winterCamp = {
 
   plannedRiders: 35,
   plannedAdults: 15,
-  /** The most anyone will pay. The final price depends on headcount and is set after the deposit deadline. */
-  maxPricePerPerson: 250,
-
-  deposit: 100,
-  depositDueDate: '2026-12-15',
-  balanceDueDate: '2027-01-05',
+  /** Flat price for riders and adults alike. No deposit (Randall, Nov 28, 2026). */
+  pricePerPerson: 185,
 
   // TODO(board): add the real registration link (Zeffy or similar) when it's ready.
   // Leave this empty until then; the page shows "registration opens soon".
