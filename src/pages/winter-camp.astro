@@ -236,7 +236,7 @@ const packingList = [
         <div class="bg-flyers-slate-dark/85 rounded-xl border border-white/15 p-4">
           <dt class="text-flyers-silver text-xs font-extrabold tracking-wider uppercase">Cost</dt>
           <dd class="mt-1 font-bold text-white">
-            Up to {money(winterCamp.maxPricePerPerson)} per person
+            {money(winterCamp.pricePerPerson)} per person
           </dd>
         </div>
       </dl>
@@ -372,14 +372,10 @@ const packingList = [
           What it costs
         </h2>
         <p class="text-flyers-iron mt-3 text-base leading-relaxed">
-          Camp costs up to <strong class="text-flyers-slate-dark"
-            >{money(winterCamp.maxPricePerPerson)} per person</strong
+          Camp costs <strong class="text-flyers-slate-dark"
+            >{money(winterCamp.pricePerPerson)} per person</strong
           >, for riders and adults alike. That covers 3 nights at the condo, 8 meals and snacks, and
           the evening fun.
-        </p>
-        <p class="text-flyers-iron mt-3 text-base leading-relaxed">
-          The final price depends on how many people come. The condo costs the same no matter what,
-          so the more people who sign up, the lower the price for everyone.
         </p>
         <p class="text-flyers-iron mt-3 text-sm leading-relaxed">
           Not included: travel to and from St. George, Friday dinner, bike parts or repairs, and
@@ -396,15 +392,19 @@ const packingList = [
           </h3>
           <ul class="text-flyers-iron mt-3 space-y-2 text-sm leading-relaxed">
             <li>
-              <strong class="text-flyers-slate-dark">{money(winterCamp.deposit)} deposit</strong> by {
-                formatEventDate(winterCamp.depositDueDate)
-              }. It holds your spot and isn’t refundable, because the club pays for the condo up
-              front.
+              <strong class="text-flyers-slate-dark"
+                >{money(winterCamp.pricePerPerson)} per person.</strong
+              > There's no deposit.
             </li>
             <li>
-              After the deposit deadline, we’ll count heads and tell you the final price. The rest
-              is due by {formatEventDate(winterCamp.balanceDueDate)}.
+              Pay for camp when you register for Flyers XC or Flyers Enduro/Gravity, or use the <a
+                href={winterCamp.registrationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-flyers-red-deep font-bold underline">camp registration form</a
+              >.
             </li>
+            <li>Camp payments aren't refundable, because the club pays for the condo up front.</li>
           </ul>
         </div>
       </aside>
