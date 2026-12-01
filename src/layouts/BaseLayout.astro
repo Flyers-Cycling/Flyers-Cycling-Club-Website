@@ -61,10 +61,14 @@ const canonicalUrl = new URL(
     </main>
     <Footer />
     <script>
-      // Hide event cards whose last day has passed, in case the daily rebuild is missed.
+      // The site is built once a night, but some parts change on a date (registration opening
+      // and closing, the kit store, past events). Check again here with today's Utah date, so
+      // the page is right even if a rebuild is late. See lib/dateWindows.ts.
+      import { applyDateWindows } from '../lib/dateWindows';
       import { todayInUtah } from '../lib/events';
 
       const today = todayInUtah();
+      applyDateWindows(document, today);
       for (const el of document.querySelectorAll<HTMLElement>('[data-event-ends]')) {
         if ((el.dataset.eventEnds ?? '') < today) {
           el.dataset.eventPast = 'true';

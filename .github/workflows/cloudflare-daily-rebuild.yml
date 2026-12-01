@@ -1,0 +1,33 @@
+name: Rebuild flyerscycling.org daily
+
+# flyerscycling.org is served by Cloudflare Workers, which only rebuilds when main changes.
+# Registration buttons, close dates, the kit store banner, and past events are all decided at
+# build time, so the live site needs a fresh build every day. This calls a Cloudflare Workers
+# Builds deploy hook just after midnight Utah time (07:05 UTC is 12:05 AM MST).
+#
+# Setup (once): Cloudflare dashboard > Workers & Pages > flyers-cycling-club-website >
+# Settings > Builds > Deploy hooks > create one for the main branch. Save its URL as the
+# repository secret CLOUDFLARE_DEPLOY_HOOK_URL.
+
+on:
+  schedule:
+    - cron: '5 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    name: Trigger Cloudflare rebuild
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the deploy hook
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$DEPLOY_HOOK_URL" ]; then
+            echo "::warning::CLOUDFLARE_DEPLOY_HOOK_URL is not set, so flyerscycling.org was not rebuilt. See the comment at the top of this workflow."
+            exit 0
+          fi
+          curl --fail --silent --show-error --retry 3 --retry-delay 10 -X POST "$DEPLOY_HOOK_URL"

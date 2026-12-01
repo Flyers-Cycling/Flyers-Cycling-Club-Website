@@ -10,7 +10,8 @@ import { formatEventDate } from '../../lib/dates';
 import { eventEnds, isUpcoming, upcomingEvents } from '../../lib/events';
 import { winterCamp } from '../../data/winter-camp';
 import { siteConfig } from '../../data/site';
-import { effectiveRegistrationStatus, registrationCta } from '../../lib/registration';
+import { registrationCtaStates, registrationStatusStates } from '../../lib/registration';
+import { windowAttrs } from '../../lib/dateWindows';
 
 export async function getStaticPaths() {
   const programs = await getCollection('programs');
@@ -24,10 +25,10 @@ const { program } = Astro.props;
 const { data } = program;
 const { Content } = await render(program);
 
-const statusMeta = getRegistrationStatusMeta(
-  effectiveRegistrationStatus(data.registrationStatus, data.registrationForm),
+const statuses = registrationStatusStates(data.registrationStatus, data.registrationForm).map(
+  ({ value, window }) => ({ meta: getRegistrationStatusMeta(value), window }),
 );
-const register = registrationCta(data.registrationForm);
+const registers = registrationCtaStates(data.registrationForm);
 const theme = programTheme(data.accentKey);
 
 const allSponsors = await getCollection('sponsors');
@@ -97,12 +98,17 @@ const nicaSchools = new Intl.ListFormat('en', { style: 'long', type: 'conjunctio
             >
               {data.discipline}
             </span>
-            <span
-              class={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${statusMeta.badgeClass}`}
-            >
-              <span class={`h-2 w-2 rounded-full ${statusMeta.dotClass}`} aria-hidden="true"></span>
-              {statusMeta.label}
-            </span>
+            {
+              statuses.map(({ meta, window }) => (
+                <span
+                  {...windowAttrs(window)}
+                  class={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${meta.badgeClass}`}
+                >
+                  <span class={`h-2 w-2 rounded-full ${meta.dotClass}`} aria-hidden="true" />
+                  {meta.label}
+                </span>
+              ))
+            }
           </div>
 
           <h1
@@ -113,14 +119,19 @@ const nicaSchools = new Intl.ListFormat('en', { style: 'long', type: 'conjunctio
           <p class="mt-4 text-lg leading-relaxed text-white/90">{data.tagline}</p>
 
           <div class="mt-7 flex flex-wrap items-center gap-3.5">
-            <a
-              href={register.href}
-              target={register.external ? '_blank' : undefined}
-              rel={register.external ? 'noopener noreferrer' : undefined}
-              class={`font-display inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-3 text-lg font-extrabold tracking-wider uppercase shadow-md transition ${programClasses.button}`}
-            >
-              {register.label} &rarr;
-            </a>
+            {
+              registers.map(({ value: register, window }) => (
+                <a
+                  {...windowAttrs(window)}
+                  href={register.href}
+                  target={register.external ? '_blank' : undefined}
+                  rel={register.external ? 'noopener noreferrer' : undefined}
+                  class={`font-display inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-3 text-lg font-extrabold tracking-wider uppercase shadow-md transition ${programClasses.button}`}
+                >
+                  {register.label} &rarr;
+                </a>
+              ))
+            }
             <a
               href={scheduleHref}
               class="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20"

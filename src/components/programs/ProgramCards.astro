@@ -2,7 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 import { getRegistrationStatusMeta, programClasses, programTheme } from '../../lib/programs';
 import { withBase } from '../../lib/urls';
-import { effectiveRegistrationStatus, registrationCta } from '../../lib/registration';
+import { registrationCtaStates, registrationStatusStates } from '../../lib/registration';
+import { windowAttrs } from '../../lib/dateWindows';
 
 interface Props {
   programs: CollectionEntry<'programs'>[];
@@ -17,10 +18,8 @@ import PhotoPlaceholder from '../layout/PhotoPlaceholder.astro';
   {
     sorted.map((program) => {
       const { data } = program;
-      const statusMeta = getRegistrationStatusMeta(
-        effectiveRegistrationStatus(data.registrationStatus, data.registrationForm),
-      );
-      const register = registrationCta(data.registrationForm);
+      const statuses = registrationStatusStates(data.registrationStatus, data.registrationForm);
+      const registers = registrationCtaStates(data.registrationForm);
       const theme = programTheme(data.accentKey);
       const programHref = withBase(`/programs/${data.programId}`);
 
@@ -53,12 +52,21 @@ import PhotoPlaceholder from '../layout/PhotoPlaceholder.astro';
                 >
                   {data.discipline}
                 </span>
-                <span
-                  class={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-bold ${statusMeta.badgeClass}`}
-                >
-                  <span class={`h-2 w-2 rounded-full ${statusMeta.dotClass}`} aria-hidden="true" />
-                  {statusMeta.label}
-                </span>
+                {statuses.map(({ value, window }) => {
+                  const statusMeta = getRegistrationStatusMeta(value);
+                  return (
+                    <span
+                      {...windowAttrs(window)}
+                      class={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-bold ${statusMeta.badgeClass}`}
+                    >
+                      <span
+                        class={`h-2 w-2 rounded-full ${statusMeta.dotClass}`}
+                        aria-hidden="true"
+                      />
+                      {statusMeta.label}
+                    </span>
+                  );
+                })}
               </div>
 
               <h3 class="font-display text-flyers-slate-dark mt-4 text-3xl font-black tracking-wide uppercase">
@@ -112,14 +120,17 @@ import PhotoPlaceholder from '../layout/PhotoPlaceholder.astro';
               >
                 Explore {data.shortTitle} &rarr;
               </a>
-              <a
-                href={register.href}
-                target={register.external ? '_blank' : undefined}
-                rel={register.external ? 'noopener noreferrer' : undefined}
-                class="text-flyers-slate hover:text-program-ink text-right text-xs font-extrabold underline transition"
-              >
-                {register.label}
-              </a>
+              {registers.map(({ value: register, window }) => (
+                <a
+                  {...windowAttrs(window)}
+                  href={register.href}
+                  target={register.external ? '_blank' : undefined}
+                  rel={register.external ? 'noopener noreferrer' : undefined}
+                  class="text-flyers-slate hover:text-program-ink text-right text-xs font-extrabold underline transition"
+                >
+                  {register.label}
+                </a>
+              ))}
             </div>
           </div>
         </article>
