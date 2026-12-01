@@ -5,12 +5,13 @@ import PageHero from '../components/layout/PageHero.astro';
 import { siteConfig } from '../data/site';
 import { programTheme } from '../lib/programs';
 import { withBase } from '../lib/urls';
-import { kitStoreClosesLabel, kitStoreOpen } from '../lib/kitStore';
+import { kitStoreClosesLabel, kitStoreOpenStates } from '../lib/kitStore';
+import { windowAttrs } from '../lib/dateWindows';
 
 const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
 const { email } = siteConfig.contact;
 const kitStore = siteConfig.integrations.voltKitStore;
-const kitOpen = kitStoreOpen();
+const kitStates = kitStoreOpenStates();
 const link = 'text-flyers-red-deep font-bold underline';
 const card = 'rounded-2xl border border-neutral-200 bg-white p-6 shadow-xs sm:p-8';
 const heading = 'font-display text-flyers-slate-dark text-2xl font-black tracking-wide uppercase';
@@ -113,25 +114,36 @@ const heading = 'font-display text-flyers-slate-dark text-2xl font-black trackin
           Team kits are optional, and every registered rider gets a club t-shirt. If you want a
           Flyers jersey or Alpine Thermal layer, order it from {kitStore.vendor}.
           {
-            kitOpen
-              ? ` The store is open now. Order by ${kitStoreClosesLabel()} so it arrives before spring.`
-              : ' Orders are closed for now. See team kits for the next order window.'
+            kitStates.map(({ value: kitOpen, window }) => (
+              <span {...windowAttrs(window)}>
+                {kitOpen
+                  ? ` The store is open now. Order by ${kitStoreClosesLabel()} so it arrives before spring.`
+                  : ' Orders are closed for now. See team kits for the next order window.'}
+              </span>
+            ))
           }
         </p>
         {
-          kitOpen ? (
-            <a
-              href={kitStore.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="bg-flyers-slate hover:bg-flyers-slate-dark font-display mt-4 inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-2.5 text-base font-extrabold tracking-wider text-white uppercase transition"
-            >
-              Order your kit &rarr;
-            </a>
-          ) : (
-            <a href={withBase('/store')} class={`${link} mt-4 inline-flex min-h-12 items-center`}>
-              Team kits &rarr;
-            </a>
+          kitStates.map(({ value: kitOpen, window }) =>
+            kitOpen ? (
+              <a
+                {...windowAttrs(window)}
+                href={kitStore.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bg-flyers-slate hover:bg-flyers-slate-dark font-display mt-4 inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-2.5 text-base font-extrabold tracking-wider text-white uppercase transition"
+              >
+                Order your kit &rarr;
+              </a>
+            ) : (
+              <a
+                {...windowAttrs(window)}
+                href={withBase('/store')}
+                class={`${link} mt-4 inline-flex min-h-12 items-center`}
+              >
+                Team kits &rarr;
+              </a>
+            ),
           )
         }
       </section>

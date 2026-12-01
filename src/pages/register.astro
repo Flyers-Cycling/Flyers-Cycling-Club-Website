@@ -4,23 +4,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/layout/PageHero.astro';
 import { siteConfig } from '../data/site';
 import {
-  anyRegistrationOpen,
-  registrationClosed,
+  anyRegistrationOpenStates,
+  pickRegistrationOpen,
+  registrationClosedStates,
   registrationClosesLabel,
-  registrationCta,
+  registrationCtaStates,
   registrationOpensLabel,
 } from '../lib/registration';
+import { windowAttrs } from '../lib/dateWindows';
 import { programTheme } from '../lib/programs';
 import { withBase } from '../lib/urls';
 
 const programs = (await getCollection('programs'))
   .sort((a, b) => a.data.order - b.data.order)
-  .map((program) => ({ ...program, cta: registrationCta(program.data.registrationForm) }));
+  .map((program) => ({ ...program, ctas: registrationCtaStates(program.data.registrationForm) }));
 const { season } = siteConfig.registration;
 const opens = registrationOpensLabel();
 const closes = registrationClosesLabel();
-const xcClosed = registrationClosed('xc');
-const isOpen = anyRegistrationOpen();
+// Each date-dependent bit is built in every state; the browser shows the one for today.
+const xcClosed = registrationClosedStates('xc');
+const openStates = anyRegistrationOpenStates();
+const isOpen = pickRegistrationOpen(openStates);
 ---
 
 <BaseLayout
@@ -30,13 +34,21 @@ const isOpen = anyRegistrationOpen();
   <PageHero
     eyebrow={`${season} season`}
     title={isOpen ? 'Registration is open' : `Registration opens ${opens}`}
+    titleStates={openStates.map(({ value, window }) => ({
+      text: value ? 'Registration is open' : `Registration opens ${opens}`,
+      window,
+    }))}
   >
     <p>
       <strong
         >{
-          xcClosed
-            ? `Flyers XC registration closed ${closes}.`
-            : `Flyers XC registration closes ${closes}.`
+          xcClosed.map(({ value: closed, window }) => (
+            <span {...windowAttrs(window)}>
+              {closed
+                ? `Flyers XC registration closed ${closes}.`
+                : `Flyers XC registration closes ${closes}.`}
+            </span>
+          ))
         }</strong
       > Flyers XC and Flyers Enduro/Gravity each have their own sign-up form. Riders can join more than
       one program, and beginners are always welcome. Jr. Flyers registration opens later.
@@ -54,7 +66,7 @@ const isOpen = anyRegistrationOpen();
         </h2>
         <div class="mt-6 grid gap-6 lg:grid-cols-3">
           {
-            programs.map(({ data, cta }) => (
+            programs.map(({ data, ctas }) => (
               <article
                 data-program={programTheme(data.accentKey)}
                 class="border-t-program-accent flex flex-col justify-between rounded-2xl border border-t-4 border-neutral-200 bg-white p-6 shadow-xs"
@@ -67,19 +79,25 @@ const isOpen = anyRegistrationOpen();
                   </h3>
                   <p class="text-flyers-iron mt-1 text-sm">{data.seasonLabel}</p>
                 </div>
-                {cta.isOpen ? (
-                  <a
-                    href={cta.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="bg-program hover:bg-program-hover font-display mt-5 inline-flex min-h-12 items-center justify-center rounded-xl px-5 py-2.5 text-base font-extrabold tracking-wider text-white uppercase transition"
-                  >
-                    Register for {data.shortTitle} &rarr;
-                  </a>
-                ) : (
-                  <p class="bg-flyers-snow text-flyers-slate-dark mt-5 rounded-xl border border-neutral-200 p-3 text-sm font-bold">
-                    {cta.label}
-                  </p>
+                {ctas.map(({ value: cta, window }) =>
+                  cta.isOpen ? (
+                    <a
+                      {...windowAttrs(window)}
+                      href={cta.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="bg-program hover:bg-program-hover font-display mt-5 inline-flex min-h-12 items-center justify-center rounded-xl px-5 py-2.5 text-base font-extrabold tracking-wider text-white uppercase transition"
+                    >
+                      Register for {data.shortTitle} &rarr;
+                    </a>
+                  ) : (
+                    <p
+                      {...windowAttrs(window)}
+                      class="bg-flyers-snow text-flyers-slate-dark mt-5 rounded-xl border border-neutral-200 p-3 text-sm font-bold"
+                    >
+                      {cta.label}
+                    </p>
+                  ),
                 )}
               </article>
             ))

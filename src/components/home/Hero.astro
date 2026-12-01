@@ -1,19 +1,21 @@
 ---
 import { siteConfig } from '../../data/site';
 import {
-  anyRegistrationOpen,
-  registrationClosed,
+  anyRegistrationOpenStates,
+  registrationClosedStates,
   registrationClosesLabel,
   registrationOpensLabel,
 } from '../../lib/registration';
-import { kitBannerVisible, kitStoreClosesLabel } from '../../lib/kitStore';
+import { kitBannerWindow, kitStoreClosesLabel } from '../../lib/kitStore';
+import { NEVER, windowAttrs } from '../../lib/dateWindows';
 import { withBase } from '../../lib/urls';
 
-const registrationOpen = anyRegistrationOpen();
-const kitBanner = kitBannerVisible();
+// Each date-dependent bit is built in every state; the browser shows the one for today.
+const registrationOpen = anyRegistrationOpenStates();
+const kitBanner = kitBannerWindow();
 const kitStoreUrl = siteConfig.integrations.voltKitStore.url;
 const xcCloses = registrationClosesLabel();
-const xcClosed = registrationClosed('xc');
+const xcClosed = registrationClosedStates('xc');
 const photo = siteConfig.homePhoto;
 const season = siteConfig.registration.season;
 ---
@@ -99,16 +101,24 @@ const season = siteConfig.registration.season;
           class="font-display text-2xl font-black tracking-wide text-white uppercase sm:text-3xl"
         >
           {
-            registrationOpen
-              ? `${season} registration is open`
-              : `${season} registration opens ${registrationOpensLabel()}`
+            registrationOpen.map(({ value: open, window }) => (
+              <span {...windowAttrs(window)}>
+                {open
+                  ? `${season} registration is open`
+                  : `${season} registration opens ${registrationOpensLabel()}`}
+              </span>
+            ))
           }
         </h2>
         <p class="mt-1 text-sm text-white/85">
           {
-            xcClosed
-              ? `Flyers XC registration closed ${xcCloses}.`
-              : `Flyers XC registration closes ${xcCloses}.`
+            xcClosed.map(({ value: closed, window }) => (
+              <span {...windowAttrs(window)}>
+                {closed
+                  ? `Flyers XC registration closed ${xcCloses}.`
+                  : `Flyers XC registration closes ${xcCloses}.`}
+              </span>
+            ))
           }
           Flyers XC and Flyers Enduro/Gravity each have a sign-up form. Riders can join both. Jr. Flyers
           opens later.
@@ -118,12 +128,18 @@ const season = siteConfig.registration.season;
         href={withBase('/register')}
         class="bg-flyers-gold text-flyers-slate-dark hover:bg-flyers-gold-bright inline-flex min-h-12 shrink-0 items-center justify-center rounded-xl px-5 py-3 text-base font-extrabold transition"
       >
-        {registrationOpen ? 'Register now' : 'How registration works'} &rarr;
+        {
+          registrationOpen.map(({ value: open, window }) => (
+            <span {...windowAttrs(window)}>{open ? 'Register now' : 'How registration works'}</span>
+          ))
+        }
+        &rarr;
       </a>
     </aside>
     {
-      kitBanner && (
+      kitBanner !== NEVER && (
         <aside
+          {...windowAttrs(kitBanner)}
           aria-labelledby="kit-announcement-heading"
           class="border-t-flyers-red bg-flyers-slate-dark/85 mt-4 flex flex-col gap-4 rounded-2xl border border-t-4 border-white/15 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
         >

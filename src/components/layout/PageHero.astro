@@ -1,11 +1,15 @@
 ---
 // The dark banner at the top of an inner page: eyebrow, the page's one <h1>, and an intro.
+import { windowAttrs, type DateWindow } from '../../lib/dateWindows';
+
 interface Props {
   eyebrow: string;
   title: string;
+  /** Optional: titles that change on a date (see lib/dateWindows.ts). Replaces `title` when set. */
+  titleStates?: { text: string; window: DateWindow }[];
 }
 
-const { eyebrow, title } = Astro.props;
+const { eyebrow, title, titleStates } = Astro.props;
 ---
 
 <section class="dark-surface flyers-banner-bg py-14 text-white sm:py-20">
@@ -14,7 +18,11 @@ const { eyebrow, title } = Astro.props;
     <h1
       class="font-display flyers-stroke mt-3 max-w-3xl text-4xl leading-[0.98] font-black tracking-wide text-white uppercase sm:text-6xl"
     >
-      {title}
+      {
+        titleStates
+          ? titleStates.map(({ text, window }) => <span {...windowAttrs(window)}>{text}</span>)
+          : title
+      }
     </h1>
     <div class="mt-4 max-w-2xl text-lg leading-relaxed text-white/90">
       <slot />

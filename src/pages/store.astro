@@ -4,7 +4,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../data/site';
 import { formatPostDate } from '../lib/dates';
 import { isPlaceholderUrl } from '../lib/urls';
-import { kitStoreClosesLabel, kitStoreOpen } from '../lib/kitStore';
+import { kitStoreClosesLabel, kitStoreOpenStates } from '../lib/kitStore';
+import { windowAttrs } from '../lib/dateWindows';
 
 // Until the real Zeffy shop link is set, send families to email instead of a bare zeffy.com page.
 const shopReady = !isPlaceholderUrl(siteConfig.integrations.zeffyShopUrl);
@@ -13,11 +14,13 @@ const shopHref = shopReady
   : `mailto:${siteConfig.contact.email}?subject=Club%20shop%20order`;
 
 // The Volt kit store link shows while orders are open. After the close date, email us instead.
-const kitReady = kitStoreOpen();
+// Built in both states; the browser shows the one for today (lib/dateWindows.ts).
+const kitStates = kitStoreOpenStates();
 const kitCloses = kitStoreClosesLabel();
-const kitHref = kitReady
-  ? siteConfig.integrations.voltKitStore.url
-  : `mailto:${siteConfig.contact.email}?subject=Team%20kit%20order`;
+const kitHref = (ready: boolean) =>
+  ready
+    ? siteConfig.integrations.voltKitStore.url
+    : `mailto:${siteConfig.contact.email}?subject=Team%20kit%20order`;
 
 const updates = (await getCollection('updates')).sort((a, b) =>
   b.data.publishedDate.localeCompare(a.data.publishedDate),
@@ -75,7 +78,13 @@ const renderedUpdates = await Promise.all(
               <span
                 class="border-flyers-gold bg-flyers-gold-light text-flyers-gold-ink rounded-full border px-3 py-1 text-xs font-bold"
               >
-                {kitReady ? `Open now, order by ${kitCloses}` : 'Orders closed'}
+                {
+                  kitStates.map(({ value: kitReady, window }) => (
+                    <span {...windowAttrs(window)}>
+                      {kitReady ? `Open now, order by ${kitCloses}` : 'Orders closed'}
+                    </span>
+                  ))
+                }
               </span>
             </div>
             <h3
@@ -103,14 +112,19 @@ const renderedUpdates = await Promise.all(
             </ul>
           </div>
           <div class="mt-6 pt-4">
-            <a
-              href={kitHref}
-              target={kitReady ? '_blank' : undefined}
-              rel={kitReady ? 'noopener noreferrer' : undefined}
-              class="bg-flyers-slate hover:bg-flyers-slate-dark font-display inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-2.5 text-base font-extrabold tracking-wider text-white uppercase transition"
-            >
-              {kitReady ? 'Order your kit' : 'Email us about kits'} &rarr;
-            </a>
+            {
+              kitStates.map(({ value: kitReady, window }) => (
+                <a
+                  {...windowAttrs(window)}
+                  href={kitHref(kitReady)}
+                  target={kitReady ? '_blank' : undefined}
+                  rel={kitReady ? 'noopener noreferrer' : undefined}
+                  class="bg-flyers-slate hover:bg-flyers-slate-dark font-display inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-2.5 text-base font-extrabold tracking-wider text-white uppercase transition"
+                >
+                  {kitReady ? 'Order your kit' : 'Email us about kits'} &rarr;
+                </a>
+              ))
+            }
           </div>
         </article>
 
