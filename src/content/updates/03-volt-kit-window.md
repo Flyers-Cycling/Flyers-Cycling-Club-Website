@@ -2,7 +2,7 @@
 title: The Flyers XC team kit store is open
 publishedDate: '2026-11-29'
 category: kit-store
-program: all
+program: xc
 summary: Optional Flyers XC jerseys and Alpine Thermal layers from Volt Cyclewear are on sale now. Order by Dec 22 so they arrive before spring.
 ---
 

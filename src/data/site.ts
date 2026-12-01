@@ -161,7 +161,11 @@ export const siteConfig = {
     // Club-wide merch shop for every program (Randall, Dec 1, 2026). The Volt store below is
     // Flyers XC team kits only.
     zeffyShopUrl: 'https://www.zeffy.com/en-US/ticketing/flyers-cycling-club-shop',
-    // Flyers XC team kit store only. Club gear for all programs is in zeffyShopUrl.
+    // Days the home page shows the club shop banner (Utah dates). It took over the old kit
+    // banner's Dec 1 to Dec 22 window. Leave a field out for no start or no end.
+    clubShopHomeBanner: { from: '2026-12-01', until: '2026-12-22' },
+    // Flyers XC team kit store only (Randall, Dec 1, 2026: Enduro and Jr. Flyers families
+    // shouldn't see it). Link it only from the Flyers XC program page.
     voltKitStore: {
       vendor: 'Volt Cyclewear',
       // Randall (Nov 28, 2026): the store is open now and closes Dec 22. The day after that,

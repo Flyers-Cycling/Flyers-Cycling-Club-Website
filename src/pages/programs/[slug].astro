@@ -12,6 +12,7 @@ import { winterCamp } from '../../data/winter-camp';
 import { siteConfig } from '../../data/site';
 import { registrationCtaStates, registrationStatusStates } from '../../lib/registration';
 import { windowAttrs } from '../../lib/dateWindows';
+import { kitStoreClosesLabel, kitStoreOpenStates } from '../../lib/kitStore';
 
 export async function getStaticPaths() {
   const programs = await getCollection('programs');
@@ -30,6 +31,12 @@ const statuses = registrationStatusStates(data.registrationStatus, data.registra
 );
 const registers = registrationCtaStates(data.registrationForm);
 const theme = programTheme(data.accentKey);
+
+// The Volt team kit store is for Flyers XC only (Randall, Dec 1, 2026), so only the XC page links it.
+// Built in each state, open and closed; the browser shows the one for today (lib/dateWindows.ts).
+const showKit = data.programId === 'xc';
+const kitStore = siteConfig.integrations.voltKitStore;
+const kitStates = showKit ? kitStoreOpenStates() : [];
 
 const allSponsors = await getCollection('sponsors');
 const campEligible = (winterCamp.programs as readonly string[]).includes(data.programId);
@@ -55,6 +62,7 @@ const sectionLinks = [
   { href: '#who', label: "Who it's for" },
   { href: '#cost', label: 'Cost' },
   { href: '#gear', label: 'Gear' },
+  ...(showKit ? [{ href: '#kit', label: 'Team kit' }] : []),
   ...(hasRaces ? [{ href: '#races', label: 'Races' }] : []),
   ...(coaches.length > 0 ? [{ href: '#coaches', label: 'Coaches' }] : []),
   ...(data.gallery?.length ? [{ href: '#photos', label: 'Photos' }] : []),
@@ -381,7 +389,53 @@ const nicaSchools = new Intl.ListFormat('en', { style: 'long', type: 'conjunctio
                 ))
               }
             </ul>
+            <p class="text-flyers-iron mt-4 text-xs leading-relaxed">
+              Flyers gear for riders and families is in the{' '}
+              <a
+                href={siteConfig.integrations.zeffyShopUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-program-ink font-bold underline">club shop</a
+              >.
+            </p>
           </div>
+
+          {
+            showKit && (
+              <div id="kit" class="rounded-2xl border border-neutral-200 bg-white p-6 shadow-xs">
+                <h2 class="font-display text-flyers-slate-dark text-2xl font-black tracking-wide uppercase">
+                  Team kit
+                </h2>
+                <p class="text-flyers-iron mt-3 text-sm leading-relaxed">
+                  Team kits are optional. Flyers XC jerseys and Alpine Thermal layers come from{' '}
+                  {kitStore.vendor}, and they're made to go with plain black bibs or mountain bike
+                  shorts you may already own.
+                  {kitStates.map(({ value: kitOpen, window }) => (
+                    <span {...windowAttrs(window)}>
+                      {kitOpen
+                        ? ` The store is open now. Order by ${kitStoreClosesLabel()} so kits arrive before spring.`
+                        : ' Orders are closed for now. Email us if you need a kit.'}
+                    </span>
+                  ))}
+                </p>
+                {kitStates.map(({ value: kitOpen, window }) => (
+                  <a
+                    {...windowAttrs(window)}
+                    href={
+                      kitOpen
+                        ? kitStore.url
+                        : `mailto:${siteConfig.contact.email}?subject=Flyers%20XC%20kit%20order`
+                    }
+                    target={kitOpen ? '_blank' : undefined}
+                    rel={kitOpen ? 'noopener noreferrer' : undefined}
+                    class="bg-program hover:bg-program-hover mt-4 inline-flex min-h-12 items-center justify-center rounded-xl px-5 py-2.5 text-sm font-extrabold text-white transition"
+                  >
+                    {kitOpen ? 'Order your XC kit' : 'Email us about XC kits'} &rarr;
+                  </a>
+                ))}
+              </div>
+            )
+          }
 
           {
             coaches.length > 0 && (

@@ -4,8 +4,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../data/site';
 import { formatPostDate } from '../lib/dates';
 import { isPlaceholderUrl } from '../lib/urls';
-import { kitStoreClosesLabel, kitStoreOpenStates } from '../lib/kitStore';
-import { windowAttrs } from '../lib/dateWindows';
 
 // Until the real Zeffy shop link is set, send families to email instead of a bare zeffy.com page.
 const shopReady = !isPlaceholderUrl(siteConfig.integrations.zeffyShopUrl);
@@ -13,17 +11,9 @@ const shopHref = shopReady
   ? siteConfig.integrations.zeffyShopUrl
   : `mailto:${siteConfig.contact.email}?subject=Club%20shop%20order`;
 
-// The Volt kit store link shows while orders are open. After the close date, email us instead.
-// Built in both states; the browser shows the one for today (lib/dateWindows.ts).
-const kitStates = kitStoreOpenStates();
-const kitCloses = kitStoreClosesLabel();
-const kitHref = (ready: boolean) =>
-  ready
-    ? siteConfig.integrations.voltKitStore.url
-    : `mailto:${siteConfig.contact.email}?subject=Flyers%20XC%20kit%20order`;
-
-const updates = (await getCollection('updates')).sort((a, b) =>
-  b.data.publishedDate.localeCompare(a.data.publishedDate),
+// Posts for one program (like the Flyers XC kit store) stay on that program's page.
+const updates = (await getCollection('updates', (post) => post.data.program === 'all')).sort(
+  (a, b) => b.data.publishedDate.localeCompare(a.data.publishedDate),
 );
 
 const renderedUpdates = await Promise.all(
@@ -35,8 +25,8 @@ const renderedUpdates = await Promise.all(
 ---
 
 <BaseLayout
-  title="Club Shop & XC Kits"
-  description="Buy Flyers gear for every program from the club shop, order optional Flyers XC team kits from Volt Cyclewear, and read the latest Flyers Cycling Club news."
+  title="Club Shop & News"
+  description="Buy Flyers gear for every program from the club shop and read the latest Flyers Cycling Club news."
 >
   <section class="dark-surface flyers-banner-bg py-14 text-white sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -44,12 +34,11 @@ const renderedUpdates = await Promise.all(
       <h1
         class="font-display mt-3 max-w-3xl text-4xl leading-[0.98] font-black tracking-wide text-white uppercase sm:text-6xl"
       >
-        Club shop and XC kits
+        Club shop and news
       </h1>
       <p class="mt-4 max-w-2xl text-lg leading-relaxed text-white/90">
-        The club shop has Flyers gear for riders and families in every program. The Volt kit store
-        is for Flyers XC team kits. Both are optional, and every registered rider already gets a
-        club t-shirt.
+        Flyers gear for riders and families in every program. It's optional: every registered rider
+        already gets a club t-shirt.
       </p>
     </div>
   </section>
@@ -61,10 +50,10 @@ const renderedUpdates = await Promise.all(
         id="gear-stores-heading"
         class="font-display text-flyers-slate-dark text-3xl leading-tight font-black tracking-wide uppercase sm:text-4xl"
       >
-        Club gear and XC kits
+        Club gear
       </h2>
 
-      <div class="mt-8 grid gap-8 lg:grid-cols-2">
+      <div class="mt-8 max-w-2xl">
         <!-- Zeffy club shop: every program -->
         <article
           class="border-t-flyers-red flex flex-col justify-between rounded-2xl border border-t-4 border-neutral-200 bg-white p-7 shadow-xs"
@@ -102,69 +91,6 @@ const renderedUpdates = await Promise.all(
             >
               {shopReady ? 'Visit the club shop' : 'Email us to order'} &rarr;
             </a>
-          </div>
-        </article>
-        <!-- Volt Cyclewear: Flyers XC team kits only -->
-        <article
-          class="border-t-flyers-slate flex flex-col justify-between rounded-2xl border border-t-4 border-neutral-200 bg-white p-7 shadow-xs"
-        >
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span
-                class="border-flyers-slate/25 bg-flyers-slate-light text-flyers-slate-dark rounded-full border px-3 py-1 text-xs font-extrabold"
-              >
-                {siteConfig.integrations.voltKitStore.vendor}
-              </span>
-              <span
-                class="border-flyers-gold bg-flyers-gold-light text-flyers-gold-ink rounded-full border px-3 py-1 text-xs font-bold"
-              >
-                {
-                  kitStates.map(({ value: kitReady, window }) => (
-                    <span {...windowAttrs(window)}>
-                      {kitReady ? `Open now, order by ${kitCloses}` : 'Orders closed'}
-                    </span>
-                  ))
-                }
-              </span>
-            </div>
-            <h3
-              class="font-display text-flyers-slate-dark mt-4 text-3xl font-black tracking-wide uppercase"
-            >
-              Flyers XC team kits
-            </h3>
-            <p class="text-flyers-iron mt-3 text-sm leading-relaxed">
-              {siteConfig.integrations.voltKitStore.notes}
-            </p>
-            <ul class="text-flyers-iron mt-4 space-y-2 text-xs">
-              <li class="flex items-start gap-2">
-                <span class="text-flyers-red font-black" aria-hidden="true">&#10003;</span>
-                <span>Stretchy XC and trail jerseys, plus Alpine Thermal layers for cold rides</span
-                >
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-flyers-red font-black" aria-hidden="true">&#10003;</span>
-                <span>Made to match plain black bibs or mountain bike shorts</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-flyers-red font-black" aria-hidden="true">&#10003;</span>
-                <span>Carries the logos of the sponsors who support the club</span>
-              </li>
-            </ul>
-          </div>
-          <div class="mt-6 pt-4">
-            {
-              kitStates.map(({ value: kitReady, window }) => (
-                <a
-                  {...windowAttrs(window)}
-                  href={kitHref(kitReady)}
-                  target={kitReady ? '_blank' : undefined}
-                  rel={kitReady ? 'noopener noreferrer' : undefined}
-                  class="bg-flyers-slate hover:bg-flyers-slate-dark font-display inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-2.5 text-base font-extrabold tracking-wider text-white uppercase transition"
-                >
-                  {kitReady ? 'Order your XC kit' : 'Email us about XC kits'} &rarr;
-                </a>
-              ))
-            }
           </div>
         </article>
       </div>
