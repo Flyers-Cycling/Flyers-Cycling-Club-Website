@@ -67,7 +67,8 @@ Coaches and board members can update seasonal details by editing human-readable 
    - Push this repository to GitHub (`main` branch).
    - In GitHub **Settings -> Pages**, set **Build and deployment -> Source** to **GitHub Actions**.
    - `.github/workflows/deploy.yml` automatically detects the repository base path (`https://<org>.github.io/<repo>/`) or custom domain origin and deploys `./dist`.
-2. **Cloudflare Workers (previews)**:
+2. **Cloudflare Workers (flyerscycling.org and previews)**:
+   - **Daily rebuild:** registration buttons, close dates, and past events are decided at build time. `.github/workflows/cloudflare-daily-rebuild.yml` calls a Workers Builds deploy hook at 12:05 AM Utah time. Create the hook in Cloudflare (Settings > Builds > Deploy hooks) and save its URL as the `CLOUDFLARE_DEPLOY_HOOK_URL` repository secret.
    - Workers Builds is connected to this repository. `wrangler.jsonc` builds the site with `pnpm run build` and serves `./dist` as static assets, so each pull request gets a preview link. The `previews` block must stay, even if empty.
    - **Slack preview links:** `.github/workflows/slack-preview.yml` posts each PR's preview link to Slack once Cloudflare finishes deploying it (once per commit). Set it up with a Slack bot (preferred) or an incoming webhook:
      - **Bot:** give the bot the `chat:write` scope, install it to the workspace, and invite it to the channel (`/invite @botname`). In GitHub, go to **Settings -> Secrets and variables -> Actions**. Add the bot token (`xoxb-…`) as the secret `SLACK_BOT_TOKEN`. Then add the channel ID (in Slack: channel name -> **About** -> bottom of the panel, starts with `C`) as `SLACK_PREVIEW_CHANNEL_ID`, either as a variable or a secret. The app-level token (`xapp-…`) isn't needed.

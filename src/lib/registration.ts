@@ -41,8 +41,8 @@ export function registrationClosed(
 /**
  * The form links as of `today` (Utah time). Before opensDate every link is hidden, so the links
  * can sit in site.ts early and go live on their own. After a form's close date its link is hidden
- * again. The deploy workflow rebuilds every day at
- * 2 AM Utah time, so the buttons switch over on the morning of opensDate.
+ * again. flyerscycling.org (Cloudflare) rebuilds just after midnight Utah time through
+ * .github/workflows/cloudflare-daily-rebuild.yml, so the buttons switch over early on opensDate.
  */
 export function liveFormLinks(
   links: RegistrationFormLinks = siteConfig.registration.forms,
