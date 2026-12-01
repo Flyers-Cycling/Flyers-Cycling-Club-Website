@@ -124,7 +124,7 @@ Open facts the site needs. Resolve one, update the fact in its home ([source-of-
 - [ ] EIN, the full board list, and a 990 or annual report link
 - [ ] Coach bios and photos: Randall Adams (XC), Tim Richards (Enduro/Gravity), Jessie Shepherd (Jr. Flyers). Randall is sending these. Jessie's bio and photo, Randall's photo and draft bio, and a head coaches group photo are on /coaches (Nov 22, 2026). Still needed: Tim's bio and photo.
 - [ ] Jr. Flyers registration link and opening date. XC and Enduro/Gravity links answered Nov 22, 2026.
-- [ ] Real Zeffy links for donations, each tier, and the shop. (Real Google Calendar embed and Volt store URL are done.)
+- [ ] Real Zeffy links for donations and each tier. (Club shop link, Google Calendar embed, and Volt XC kit store URL are done.)
 - [x] Is Lake Mountain Trails Coalition a current sponsor? Yes: Lake Mountain Trails Association, lakemountaintrails.org.
 - [ ] What the Enduro/Gravity "gravity rider insurance" is, and why the fee is $150
 - [x] Is there help with costs? Yes, some. Families reach out to a coach.

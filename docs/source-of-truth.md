@@ -67,13 +67,14 @@ One file each in `src/content/programs/`: `xc.md`, `enduro.md`, `jr-flyers.md`. 
 
 ## Money
 
-| Fact                        | Where to edit                          | Status                                           |
-| --------------------------- | -------------------------------------- | ------------------------------------------------ |
-| Donate, sponsor, shop links | `siteConfig.integrations.zeffy*Url`    | Needs board: all are the bare zeffy.com link     |
-| Sponsor tiers and perks     | `src/content/tiers/`                   | Needs board: confirm each perk will be delivered |
-| Sponsors                    | `src/content/sponsors/`                | Confirmed                                        |
-| Kit store                   | `siteConfig.integrations.voltKitStore` | Open now through Dec 22. Confirmed Nov 28        |
-| Fee summary line            | `siteConfig.feePhilosophy`             | Check it matches the program fees                |
+| Fact                     | Where to edit                          | Status                                           |
+| ------------------------ | -------------------------------------- | ------------------------------------------------ |
+| Donate, sponsor links    | `siteConfig.integrations.zeffy*Url`    | Needs board: sponsor is the bare zeffy.com link  |
+| Club shop (all programs) | `siteConfig.integrations.zeffyShopUrl` | Confirmed Dec 1, 2026                            |
+| Sponsor tiers and perks  | `src/content/tiers/`                   | Needs board: confirm each perk will be delivered |
+| Sponsors                 | `src/content/sponsors/`                | Confirmed                                        |
+| Flyers XC kit store      | `siteConfig.integrations.voltKitStore` | XC only. Open through Dec 22. Confirmed Nov 28   |
+| Fee summary line         | `siteConfig.feePhilosophy`             | Check it matches the program fees                |
 
 ## When a fact changes
 

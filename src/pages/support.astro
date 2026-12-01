@@ -73,17 +73,17 @@ const link =
       <section aria-labelledby="support-shop-heading" class={card}>
         <h2 id="support-shop-heading" class={heading}>Shop</h2>
         <p class="text-flyers-iron mt-2 text-sm leading-relaxed">
-          Team kits and club gear. {
+          Club gear for every program, plus Flyers XC team kits. {
             kitStates.map(({ value: kitOpen, window }) => (
               <span {...windowAttrs(window)}>
                 {kitOpen
-                  ? `The team kit store is open. Order by ${kitStoreClosesLabel()}.`
-                  : 'Kit orders are closed for now.'}
+                  ? `The XC kit store is open. Order by ${kitStoreClosesLabel()}.`
+                  : 'XC kit orders are closed for now.'}
               </span>
             ))
           }
         </p>
-        <a href={withBase('/store')} class={link}>Team kits and shop &rarr;</a>
+        <a href={withBase('/store')} class={link}>Club shop and XC kits &rarr;</a>
       </section>
 
       <section aria-labelledby="support-help-heading" class={card}>

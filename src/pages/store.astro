@@ -20,7 +20,7 @@ const kitCloses = kitStoreClosesLabel();
 const kitHref = (ready: boolean) =>
   ready
     ? siteConfig.integrations.voltKitStore.url
-    : `mailto:${siteConfig.contact.email}?subject=Team%20kit%20order`;
+    : `mailto:${siteConfig.contact.email}?subject=Flyers%20XC%20kit%20order`;
 
 const updates = (await getCollection('updates')).sort((a, b) =>
   b.data.publishedDate.localeCompare(a.data.publishedDate),
@@ -35,8 +35,8 @@ const renderedUpdates = await Promise.all(
 ---
 
 <BaseLayout
-  title="Team Kits & News"
-  description="Order optional Flyers team kits from Volt Cyclewear, buy family gear from the club shop, and read the latest Flyers Cycling Club news."
+  title="Club Shop & XC Kits"
+  description="Buy Flyers gear for every program from the club shop, order optional Flyers XC team kits from Volt Cyclewear, and read the latest Flyers Cycling Club news."
 >
   <section class="dark-surface flyers-banner-bg py-14 text-white sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -44,11 +44,12 @@ const renderedUpdates = await Promise.all(
       <h1
         class="font-display mt-3 max-w-3xl text-4xl leading-[0.98] font-black tracking-wide text-white uppercase sm:text-6xl"
       >
-        Team kits and news
+        Club shop and XC kits
       </h1>
       <p class="mt-4 max-w-2xl text-lg leading-relaxed text-white/90">
-        Team kits are optional. Every registered rider already gets a club t-shirt, and our jerseys
-        are made to go with plain black shorts you may already own.
+        The club shop has Flyers gear for riders and families in every program. The Volt kit store
+        is for Flyers XC team kits. Both are optional, and every registered rider already gets a
+        club t-shirt.
       </p>
     </div>
   </section>
@@ -60,11 +61,50 @@ const renderedUpdates = await Promise.all(
         id="gear-stores-heading"
         class="font-display text-flyers-slate-dark text-3xl leading-tight font-black tracking-wide uppercase sm:text-4xl"
       >
-        Kits and club gear
+        Club gear and XC kits
       </h2>
 
       <div class="mt-8 grid gap-8 lg:grid-cols-2">
-        <!-- Volt Cyclewear Custom Kit Store -->
+        <!-- Zeffy club shop: every program -->
+        <article
+          class="border-t-flyers-red flex flex-col justify-between rounded-2xl border border-t-4 border-neutral-200 bg-white p-7 shadow-xs"
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span
+                class="border-flyers-red-signature/40 bg-flyers-red-light text-flyers-red-deep rounded-full border px-3 py-1 text-xs font-extrabold"
+              >
+                Zeffy
+              </span>
+              <span
+                class="border-flyers-slate/25 bg-flyers-slate-light text-flyers-slate-dark rounded-full border px-3 py-1 text-xs font-bold"
+              >
+                All programs
+              </span>
+            </div>
+            <h3
+              class="font-display text-flyers-slate-dark mt-4 text-3xl font-black tracking-wide uppercase"
+            >
+              Club shop
+            </h3>
+            <p class="text-flyers-iron mt-3 text-sm leading-relaxed">
+              Gear for every program: Flyers XC, Flyers Enduro/Gravity, and Jr. Flyers. Grab extra
+              tees for parents and siblings, or something for your rider. Zeffy doesn't charge the
+              club fees, so more of each purchase goes to the club.
+            </p>
+          </div>
+          <div class="mt-6 pt-4">
+            <a
+              href={shopHref}
+              target={shopReady ? '_blank' : undefined}
+              rel={shopReady ? 'noopener noreferrer' : undefined}
+              class="bg-flyers-red hover:bg-flyers-red-bright font-display inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-2.5 text-base font-extrabold tracking-wider text-white uppercase transition"
+            >
+              {shopReady ? 'Visit the club shop' : 'Email us to order'} &rarr;
+            </a>
+          </div>
+        </article>
+        <!-- Volt Cyclewear: Flyers XC team kits only -->
         <article
           class="border-t-flyers-slate flex flex-col justify-between rounded-2xl border border-t-4 border-neutral-200 bg-white p-7 shadow-xs"
         >
@@ -90,7 +130,7 @@ const renderedUpdates = await Promise.all(
             <h3
               class="font-display text-flyers-slate-dark mt-4 text-3xl font-black tracking-wide uppercase"
             >
-              Flyers team kits
+              Flyers XC team kits
             </h3>
             <p class="text-flyers-iron mt-3 text-sm leading-relaxed">
               {siteConfig.integrations.voltKitStore.notes}
@@ -121,46 +161,10 @@ const renderedUpdates = await Promise.all(
                   rel={kitReady ? 'noopener noreferrer' : undefined}
                   class="bg-flyers-slate hover:bg-flyers-slate-dark font-display inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-2.5 text-base font-extrabold tracking-wider text-white uppercase transition"
                 >
-                  {kitReady ? 'Order your kit' : 'Email us about kits'} &rarr;
+                  {kitReady ? 'Order your XC kit' : 'Email us about XC kits'} &rarr;
                 </a>
               ))
             }
-          </div>
-        </article>
-
-        <!-- Zeffy Enduro & Supporter Shop -->
-        <article
-          class="border-t-flyers-red flex flex-col justify-between rounded-2xl border border-t-4 border-neutral-200 bg-white p-7 shadow-xs"
-        >
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span
-                class="border-flyers-red-signature/40 bg-flyers-red-light text-flyers-red-deep rounded-full border px-3 py-1 text-xs font-extrabold"
-              >
-                Zeffy
-              </span>
-            </div>
-            <h3
-              class="font-display text-flyers-slate-dark mt-4 text-3xl font-black tracking-wide uppercase"
-            >
-              Club shop
-            </h3>
-            <p class="text-flyers-iron mt-3 text-sm leading-relaxed">
-              Every registered rider already gets a club t-shirt with registration. Extra tees for
-              parents and siblings, hats, stickers, and Flyers Enduro/Gravity apparel are in our
-              Zeffy shop. Zeffy doesn't charge the club fees, so more of each purchase goes to the
-              club.
-            </p>
-          </div>
-          <div class="mt-6 pt-4">
-            <a
-              href={shopHref}
-              target={shopReady ? '_blank' : undefined}
-              rel={shopReady ? 'noopener noreferrer' : undefined}
-              class="bg-flyers-red hover:bg-flyers-red-bright font-display inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-2.5 text-base font-extrabold tracking-wider text-white uppercase transition"
-            >
-              {shopReady ? 'Visit the club shop' : 'Email us to order'} &rarr;
-            </a>
           </div>
         </article>
       </div>

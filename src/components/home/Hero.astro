@@ -148,12 +148,19 @@ const season = siteConfig.registration.season;
               id="kit-announcement-heading"
               class="font-display text-2xl font-black tracking-wide text-white uppercase sm:text-3xl"
             >
-              The team kit store is open
+              The Flyers XC kit store is open
             </h2>
             <p class="mt-1 text-sm text-white/85">
-              Order Flyers jerseys and Alpine Thermal layers from{' '}
+              Flyers XC riders: order team jerseys and Alpine Thermal layers from{' '}
               {siteConfig.integrations.voltKitStore.vendor} by {kitStoreClosesLabel()}. Kits are
-              optional.
+              optional. Gear for every program is in the{' '}
+              <a
+                href={withBase('/store')}
+                class="font-bold text-white underline underline-offset-2"
+              >
+                club shop
+              </a>
+              .
             </p>
           </div>
           <a
@@ -162,7 +169,7 @@ const season = siteConfig.registration.season;
             rel="noopener noreferrer"
             class="bg-flyers-red hover:bg-flyers-red-bright inline-flex min-h-12 shrink-0 items-center justify-center rounded-xl px-5 py-3 text-base font-extrabold text-white transition"
           >
-            Order your kit &rarr;
+            Order your XC kit &rarr;
           </a>
         </aside>
       )
