@@ -158,7 +158,14 @@ export const siteConfig = {
     zeffyDonateUrl:
       'https://www.zeffy.com/en-US/donation-form/donate-to-fuel-the-ride?source=org-page',
     zeffySponsorUrl: 'https://www.zeffy.com/',
-    zeffyShopUrl: 'https://www.zeffy.com/',
+    // Club-wide merch shop for every program (Randall, Dec 1, 2026). The Volt store below is
+    // Flyers XC team kits only.
+    zeffyShopUrl: 'https://www.zeffy.com/en-US/ticketing/flyers-cycling-club-shop',
+    // Days the home page shows the club shop banner (Utah dates). Randall (Dec 1, 2026): no end
+    // date, keep it up until he says to remove it. To end it, add until: 'YYYY-MM-DD'.
+    clubShopHomeBanner: { from: '2026-12-01' } as { from?: string; until?: string },
+    // Flyers XC team kit store only (Randall, Dec 1, 2026: Enduro and Jr. Flyers families
+    // shouldn't see it). Link it only from the Flyers XC program page.
     voltKitStore: {
       vendor: 'Volt Cyclewear',
       // Randall (Nov 28, 2026): the store is open now and closes Dec 22. The day after that,
@@ -168,7 +175,7 @@ export const siteConfig = {
       homeBannerStartsDate: '2026-12-01',
       url: 'https://voltcyclewear.com/pages/lake-mountain-flyers',
       notes:
-        'Optional Flyers jerseys and Alpine Thermal layers, made by Volt Cyclewear. Order by Dec 22 so kits arrive before spring.',
+        'Optional Flyers XC jerseys and Alpine Thermal layers, made by Volt Cyclewear. Order by Dec 22 so kits arrive before spring.',
     },
     // Club Google Calendar add link from Randall (Nov 28, 2026). Opens Google Calendar and
     // offers to add the club calendar.

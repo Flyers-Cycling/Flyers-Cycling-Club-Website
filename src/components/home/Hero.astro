@@ -6,14 +6,13 @@ import {
   registrationClosesLabel,
   registrationOpensLabel,
 } from '../../lib/registration';
-import { kitBannerWindow, kitStoreClosesLabel } from '../../lib/kitStore';
-import { NEVER, windowAttrs } from '../../lib/dateWindows';
+import { windowAttrs } from '../../lib/dateWindows';
 import { withBase } from '../../lib/urls';
 
 // Each date-dependent bit is built in every state; the browser shows the one for today.
 const registrationOpen = anyRegistrationOpenStates();
-const kitBanner = kitBannerWindow();
-const kitStoreUrl = siteConfig.integrations.voltKitStore.url;
+const shopBanner = siteConfig.integrations.clubShopHomeBanner;
+const shopUrl = siteConfig.integrations.zeffyShopUrl;
 const xcCloses = registrationClosesLabel();
 const xcClosed = registrationClosedStates('xc');
 const photo = siteConfig.homePhoto;
@@ -136,36 +135,31 @@ const season = siteConfig.registration.season;
         &rarr;
       </a>
     </aside>
-    {
-      kitBanner !== NEVER && (
-        <aside
-          {...windowAttrs(kitBanner)}
-          aria-labelledby="kit-announcement-heading"
-          class="border-t-flyers-red bg-flyers-slate-dark/85 mt-4 flex flex-col gap-4 rounded-2xl border border-t-4 border-white/15 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+    <aside
+      {...windowAttrs(shopBanner)}
+      aria-labelledby="shop-announcement-heading"
+      class="border-t-flyers-red bg-flyers-slate-dark/85 mt-4 flex flex-col gap-4 rounded-2xl border border-t-4 border-white/15 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+    >
+      <div>
+        <h2
+          id="shop-announcement-heading"
+          class="font-display text-2xl font-black tracking-wide text-white uppercase sm:text-3xl"
         >
-          <div>
-            <h2
-              id="kit-announcement-heading"
-              class="font-display text-2xl font-black tracking-wide text-white uppercase sm:text-3xl"
-            >
-              The team kit store is open
-            </h2>
-            <p class="mt-1 text-sm text-white/85">
-              Order Flyers jerseys and Alpine Thermal layers from{' '}
-              {siteConfig.integrations.voltKitStore.vendor} by {kitStoreClosesLabel()}. Kits are
-              optional.
-            </p>
-          </div>
-          <a
-            href={kitStoreUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="bg-flyers-red hover:bg-flyers-red-bright inline-flex min-h-12 shrink-0 items-center justify-center rounded-xl px-5 py-3 text-base font-extrabold text-white transition"
-          >
-            Order your kit &rarr;
-          </a>
-        </aside>
-      )
-    }
+          The club shop is open
+        </h2>
+        <p class="mt-1 text-sm text-white/85">
+          Flyers gear for riders and families in every program. Zeffy doesn't charge the club fees,
+          so more of each purchase goes to the club.
+        </p>
+      </div>
+      <a
+        href={shopUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bg-flyers-red hover:bg-flyers-red-bright inline-flex min-h-12 shrink-0 items-center justify-center rounded-xl px-5 py-3 text-base font-extrabold text-white transition"
+      >
+        Visit the club shop &rarr;
+      </a>
+    </aside>
   </div>
 </section>
