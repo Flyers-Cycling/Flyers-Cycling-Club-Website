@@ -26,6 +26,9 @@ export const winterCamp = {
   // Camp Zeffy form (Randall, Nov 28, 2026). Families can also pay for camp during their
   // Flyers XC or Flyers Enduro/Gravity registration.
   registrationUrl: 'https://www.zeffy.com/en-US/ticketing/annual-flyers-camp',
+  // Last day to sign up (Utah time). The home page camp banner shows through this day, then
+  // hides on its own. Randall (Dec 20, 2026): push camp sign-ups through the end of the year.
+  registrationClosesDate: '2026-12-31',
 
   budget: {
     fixedCosts: [

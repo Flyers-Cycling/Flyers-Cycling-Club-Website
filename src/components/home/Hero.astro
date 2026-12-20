@@ -8,6 +8,7 @@ import {
 } from '../../lib/registration';
 import { windowAttrs } from '../../lib/dateWindows';
 import { withBase } from '../../lib/urls';
+import CampBanner from './CampBanner.astro';
 
 // Each date-dependent bit is built in every state; the browser shows the one for today.
 const registrationOpen = anyRegistrationOpenStates();
@@ -26,6 +27,8 @@ const season = siteConfig.registration.season;
   </div>
 
   <div class="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-22 lg:px-8">
+    <CampBanner />
+
     <div
       class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]"
     >
