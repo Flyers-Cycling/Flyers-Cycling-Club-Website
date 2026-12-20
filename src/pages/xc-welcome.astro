@@ -8,14 +8,15 @@ import { siteConfig } from '../data/site';
 import { winterCamp } from '../data/winter-camp';
 import { formatEventDateRange } from '../lib/dates';
 import { withBase } from '../lib/urls';
+import { windowAttrs } from '../lib/dateWindows';
+import { kitStoreClosesLabel, kitStoreOpenStates } from '../lib/kitStore';
 
 const { slack, googleCalendarSubscribeUrl, voltKitStore, trainingPeaksCoachUrl } =
   siteConfig.integrations;
 
 // From Randall (Dec 20, 2026). Kickoff details match the club Google Calendar.
-// TODO(board): Randall said the Volt store now closes mid-January. Set the exact date here and in
-// siteConfig.integrations.voltKitStore.closesDate (still Dec 22) once Volt confirms it.
-const kitStoreCloses = 'mid-January';
+// The kit store close date comes from siteConfig; the order button hides on its own after it.
+const kitStates = kitStoreOpenStates();
 const coach = {
   phone: '801-837-2016',
   phoneHref: 'tel:+18018372016',
@@ -115,13 +116,29 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
           <div>
             <h2 id="welcome-kit-heading" class={heading}>Order your kit</h2>
             <p class="text-flyers-iron mt-2 leading-relaxed">
-              The {voltKitStore.vendor} store is open until {kitStoreCloses}.
+              {
+                kitStates.map(({ value: open, window }) => (
+                  <span {...windowAttrs(window)}>
+                    {open
+                      ? `The ${voltKitStore.vendor} store is open through ${kitStoreClosesLabel()}. `
+                      : `The ${voltKitStore.vendor} store is closed for now. Message Coach Randall about kits. `}
+                  </span>
+                ))
+              }
               <strong class="text-flyers-slate-dark">Comp riders need at least a jersey.</strong>
               For Devo riders, kit is optional. Not sure of your rider's size? Coach Randall will hold
               a kit fitting at kickoff, or you can try sizes at the Volt office in Lehi. Riders who already
               have Volt kit probably know their size.
             </p>
-            <a href={voltKitStore.url} {...ext} class={button}>Order Flyers XC kit &rarr;</a>
+            {
+              kitStates
+                .filter(({ value: open }) => open)
+                .map(({ window }) => (
+                  <a {...windowAttrs(window)} href={voltKitStore.url} {...ext} class={button}>
+                    Order Flyers XC kit &rarr;
+                  </a>
+                ))
+            }
           </div>
         </div>
       </section>
@@ -216,7 +233,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
       <section aria-labelledby="welcome-camp-heading" class={card}>
         <h2 id="welcome-camp-heading" class={heading}>Winter camp in St. George</h2>
         <p class="text-flyers-iron mt-2 leading-relaxed">
-          {campDates}, MLK weekend. Four days of desert riding for Flyers XC and Flyers
+          {campDates}, MLK weekend. Three days of desert riding for Flyers XC and Flyers
           Enduro/Gravity riders. ${winterCamp.pricePerPerson} per person, no deposit. If you added camp
           when you registered, you're already in.
         </p>
