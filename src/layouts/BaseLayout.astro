@@ -15,10 +15,13 @@ import { withBase } from '../lib/urls';
 interface Props {
   title: string;
   description?: string;
+  /** Keep the page out of search results (for unlisted pages shared by link). */
+  noindex?: boolean;
 }
 
 const {
   title,
+  noindex = false,
   description = `${siteConfig.name} is a volunteer-run, non-profit youth mountain bike club in Utah with three programs: Jr. Flyers, Flyers XC, and Flyers Enduro/Gravity. Beginners welcome.`,
 } = Astro.props;
 
@@ -39,6 +42,7 @@ const canonicalUrl = new URL(
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <meta property="og:type" content="website" />

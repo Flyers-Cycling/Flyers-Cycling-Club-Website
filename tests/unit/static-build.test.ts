@@ -17,6 +17,7 @@ const EXPECTED_HTML_FILES = [
   'code-of-conduct/index.html',
   'waiver/index.html',
   'winter-camp/index.html',
+  'xc-welcome/index.html',
   'faq/index.html',
   'schedule/index.html',
   'store/index.html',
@@ -64,6 +65,19 @@ describe('Built Static Site HTML & Asset Integrity (dist/)', () => {
       expect(fs.existsSync(path.join(DIST_DIR, relPath)), `Missing dist/${relPath}`).toBe(true);
     }
     expect(fs.existsSync(path.join(DIST_DIR, 'sitemap-index.xml'))).toBe(true);
+  });
+
+  it('keeps the unlisted XC welcome page out of search and the sitemap', () => {
+    const html = fs.readFileSync(path.join(DIST_DIR, 'xc-welcome/index.html'), 'utf8');
+    expect(html).toContain('<meta name="robots" content="noindex, nofollow">');
+    const sitemaps = fs.readdirSync(DIST_DIR).filter((f) => /^sitemap-\d+\.xml$/.test(f));
+    expect(sitemaps.length).toBeGreaterThan(0);
+    for (const file of sitemaps) {
+      expect(fs.readFileSync(path.join(DIST_DIR, file), 'utf8')).not.toContain('xc-welcome');
+    }
+    // Listed pages stay indexable.
+    const home = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
+    expect(home).not.toContain('noindex');
   });
 
   it('enforces single <h1>, sequential headings, image dimensions, and valid internal links across every page', () => {

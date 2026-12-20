@@ -187,6 +187,24 @@ export const siteConfig = {
     // Randall's TrainingPeaks coach link (Nov 28, 2026). Flyers XC Comp riders make a free
     // TrainingPeaks account, then use this link to connect to their coach.
     trainingPeaksCoachUrl: 'https://home.trainingpeaks.com/attachtocoach?sharedKey=USTVRL4FPN4FG',
+    // Club Slack (Randall, Dec 20, 2026). Flyers XC families join the workspace, then the two
+    // XC channels. Shown only on the unlisted /xc-welcome page for now.
+    slack: {
+      inviteUrl:
+        'https://join.slack.com/t/lakemountainb-ww92104/shared_invite/zt-2vwr6hvs2-iJysT1Bb757zUKA6mHzKkg',
+      xcChannels: [
+        {
+          name: 'info',
+          purpose: 'Announcements, ride times, and weather calls',
+          url: 'https://lakemountainb-ww92104.slack.com/archives/C04NFJDC9N1',
+        },
+        {
+          name: 'chat',
+          purpose: 'Everyday Flyers XC talk',
+          url: 'https://lakemountainb-ww92104.slack.com/archives/C04NJGKQDSN',
+        },
+      ],
+    },
     sponsorFormEndpoint: import.meta.env.PUBLIC_SPONSOR_FORM_ENDPOINT || '',
   },
   socials: [
