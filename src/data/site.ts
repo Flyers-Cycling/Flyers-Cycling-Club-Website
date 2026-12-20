@@ -46,9 +46,9 @@ export const siteConfig = {
     opensDate: '2026-12-01',
     // Last day each form takes sign-ups (Utah time). The day after, that program's buttons say
     // "Registration closed". Leave a date empty until it's confirmed.
-    // XC: Dec 15 (Randall, Nov 27, 2026). Enduro/Gravity: not set yet; Tim Richards to confirm.
+    // XC: Dec 31 (Randall: Nov 27, 2026 set Dec 15; Dec 20, 2026 extended to Dec 31). Enduro/Gravity: not set yet; Tim Richards to confirm.
     closesDates: {
-      xc: '2026-12-15',
+      xc: '2026-12-31',
       enduro: '',
     } as Record<'xc' | 'enduro', string>,
     // Links from Randall (Nov 22, 2026; new Flyers XC form Nov 28, 2026). They stay hidden until opensDate (Utah time), then the
