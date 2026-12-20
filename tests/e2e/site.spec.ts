@@ -11,6 +11,7 @@ const CORE_ROUTES = [
   '/sponsors/prospectus',
   '/schedule',
   '/winter-camp',
+  '/xc-welcome',
   '/store',
   '/about',
   '/register',

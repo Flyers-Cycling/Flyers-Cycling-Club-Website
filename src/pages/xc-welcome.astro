@@ -1,0 +1,268 @@
+---
+// Unlisted welcome checklist for registered Flyers XC families (Randall, Dec 20, 2026).
+// Shared by link in the XC welcome email. Not in the nav or sitemap, and noindex.
+// It links the Volt kit store, which only Flyers XC families should see.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import { siteConfig } from '../data/site';
+import { winterCamp } from '../data/winter-camp';
+import { formatEventDateRange } from '../lib/dates';
+import { withBase } from '../lib/urls';
+import { windowAttrs } from '../lib/dateWindows';
+import { kitStoreClosesLabel, kitStoreOpenStates } from '../lib/kitStore';
+
+const { slack, googleCalendarSubscribeUrl, voltKitStore, trainingPeaksCoachUrl } =
+  siteConfig.integrations;
+
+// From Randall (Dec 20, 2026). Kickoff details match the club Google Calendar.
+// The kit store close date comes from siteConfig; the order button hides on its own after it.
+const kitStates = kitStoreOpenStates();
+const coach = {
+  phone: '801-837-2016',
+  phoneHref: 'tel:+18018372016',
+};
+const kickoff = {
+  dateLabel: 'Saturday, Jan 2',
+  rideTime: '10 AM to noon',
+  rideNote:
+    'A road ride, probably on the Murdock Canal Trail. We pick the spot based on the weather and post it in #info.',
+  meetingTime: '6 PM',
+  meetingPlace: "Coach Randall's house, 1231 S 780 W",
+};
+const gear = [
+  {
+    name: 'Bar mitts',
+    why: 'Keep hands warm.',
+    url: 'https://www.amazon.com/dp/B08JHMBZWY',
+  },
+  {
+    name: 'Shoe covers',
+    why: 'Keep feet warm.',
+    url: 'https://www.amazon.com/dp/B08S7869GC',
+  },
+];
+
+const stravaUrl = siteConfig.socials.find((s) => s.href.includes('strava.com'))?.href;
+
+const campDates = formatEventDateRange(winterCamp.startDate, winterCamp.endDate);
+const link = 'text-flyers-red-deep font-bold underline';
+const card = 'rounded-2xl border border-neutral-200 bg-white p-6 shadow-xs sm:p-8';
+const heading = 'font-display text-flyers-slate-dark text-2xl font-black tracking-wide uppercase';
+const stepNum =
+  'bg-flyers-red-deep font-display flex size-10 shrink-0 items-center justify-center rounded-full text-xl font-black text-white';
+const button =
+  'bg-flyers-slate hover:bg-flyers-slate-dark font-display mt-4 inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-2.5 text-base font-extrabold tracking-wider text-white uppercase transition';
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+
+<BaseLayout
+  title="Welcome to Flyers XC"
+  description="Checklist for registered Flyers XC families: Slack, the club calendar, kit, TrainingPeaks, cold-weather gear, and kickoff."
+  noindex
+>
+  <PageHero eyebrow="Flyers XC families" title="Welcome to Flyers XC">
+    <p>Your rider is registered for 2027. Here's what to do before we ride on Jan 2.</p>
+  </PageHero>
+
+  <div class="py-14 sm:py-16">
+    <div class="mx-auto grid max-w-3xl gap-6 px-4 sm:px-6 lg:px-8">
+      <section aria-labelledby="welcome-slack-heading" class={card}>
+        <div class="flex items-start gap-4">
+          <span class={stepNum} aria-hidden="true">1</span>
+          <div>
+            <h2 id="welcome-slack-heading" class={heading}>Join Slack</h2>
+            <p class="text-flyers-iron mt-2 leading-relaxed">
+              Parents should join. Riders can join too, but it's optional. Once you're in, join
+              these 2 channels:
+            </p>
+            <ul class="mt-3 space-y-2">
+              {
+                slack.xcChannels.map((channel) => (
+                  <li class="text-flyers-iron leading-relaxed">
+                    <a href={channel.url} {...ext} class={link}>
+                      #{channel.name}
+                    </a>
+                    : {channel.purpose}
+                  </li>
+                ))
+              }
+            </ul>
+            <a href={slack.inviteUrl} {...ext} class={button}>Join the club Slack &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="welcome-calendar-heading" class={card}>
+        <div class="flex items-start gap-4">
+          <span class={stepNum} aria-hidden="true">2</span>
+          <div>
+            <h2 id="welcome-calendar-heading" class={heading}>Add the club calendar</h2>
+            <p class="text-flyers-iron mt-2 leading-relaxed">
+              Every practice, race, and event is on it. If you don't use Google Calendar, bookmark
+              the link instead, or check the <a href={withBase('/schedule')} class={link}
+                >schedule page</a
+              >.
+            </p>
+            <a href={googleCalendarSubscribeUrl} {...ext} class={button}>
+              Add the club calendar &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="welcome-kit-heading" class={card}>
+        <div class="flex items-start gap-4">
+          <span class={stepNum} aria-hidden="true">3</span>
+          <div>
+            <h2 id="welcome-kit-heading" class={heading}>Order your kit</h2>
+            <p class="text-flyers-iron mt-2 leading-relaxed">
+              {
+                kitStates.map(({ value: open, window }) => (
+                  <span {...windowAttrs(window)}>
+                    {open
+                      ? `The ${voltKitStore.vendor} store is open through ${kitStoreClosesLabel()}. `
+                      : `The ${voltKitStore.vendor} store is closed for now. Message Coach Randall about kits. `}
+                  </span>
+                ))
+              }
+              <strong class="text-flyers-slate-dark">Comp riders need at least a jersey.</strong>
+              For Devo riders, kit is optional. Not sure of your rider's size? Coach Randall will hold
+              a kit fitting at kickoff, or you can try sizes at the Volt office in Lehi. Riders who already
+              have Volt kit probably know their size.
+            </p>
+            {
+              kitStates
+                .filter(({ value: open }) => open)
+                .map(({ window }) => (
+                  <a {...windowAttrs(window)} href={voltKitStore.url} {...ext} class={button}>
+                    Order Flyers XC kit &rarr;
+                  </a>
+                ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="welcome-tp-heading" class={card}>
+        <div class="flex items-start gap-4">
+          <span class={stepNum} aria-hidden="true">4</span>
+          <div>
+            <h2 id="welcome-tp-heading" class={heading}>Comp riders: set up TrainingPeaks</h2>
+            <p class="text-flyers-iron mt-2 leading-relaxed">
+              Make a free TrainingPeaks account, then use the link below to add Coach Randall as
+              your coach. Training plans come after that. We'll go over how it works at kickoff.
+            </p>
+            <a href={trainingPeaksCoachUrl} {...ext} class={button}>
+              Connect in TrainingPeaks &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="welcome-gear-heading" class={card}>
+        <div class="flex items-start gap-4">
+          <span class={stepNum} aria-hidden="true">5</span>
+          <div>
+            <h2 id="welcome-gear-heading" class={heading}>Get ready for cold rides</h2>
+            <p class="text-flyers-iron mt-2 leading-relaxed">
+              Winter riding is about keeping the wind out. These two make the biggest difference:
+            </p>
+            <ul class="mt-3 space-y-2">
+              {
+                gear.map((item) => (
+                  <li class="text-flyers-iron leading-relaxed">
+                    <strong class="text-flyers-slate-dark">{item.name}</strong>. {item.why}{' '}
+                    <a href={item.url} {...ext} class={link}>
+                      Example on Amazon
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="text-flyers-iron mt-3 leading-relaxed">Layer up for everything else.</p>
+          </div>
+        </div>
+      </section>
+
+      {
+        stravaUrl && (
+          <section aria-labelledby="welcome-strava-heading" class={card}>
+            <div class="flex items-start gap-4">
+              <span class={stepNum} aria-hidden="true">
+                6
+              </span>
+              <div>
+                <h2 id="welcome-strava-heading" class={heading}>
+                  Join the Strava club
+                </h2>
+                <p class="text-flyers-iron mt-2 leading-relaxed">
+                  We post practices there too, along with the club calendar. Join the Flyers XC club
+                  to see practices and teammates' rides.
+                </p>
+                <a href={stravaUrl} {...ext} class={button}>
+                  Join Flyers XC on Strava &rarr;
+                </a>
+              </div>
+            </div>
+          </section>
+        )
+      }
+
+      <section
+        aria-labelledby="welcome-kickoff-heading"
+        class="dark-surface bg-flyers-slate-dark rounded-2xl p-6 text-white sm:p-8"
+      >
+        <h2
+          id="welcome-kickoff-heading"
+          class="font-display text-2xl font-black tracking-wide text-white uppercase"
+        >
+          Kickoff: {kickoff.dateLabel}
+        </h2>
+        <dl class="mt-4 space-y-4">
+          <div>
+            <dt class="text-flyers-gold font-extrabold">Ride, {kickoff.rideTime}</dt>
+            <dd class="mt-1 leading-relaxed text-white/90">{kickoff.rideNote}</dd>
+          </div>
+          <div>
+            <dt class="text-flyers-gold font-extrabold">Kickoff meeting, {kickoff.meetingTime}</dt>
+            <dd class="mt-1 leading-relaxed text-white/90">{kickoff.meetingPlace}</dd>
+          </div>
+        </dl>
+        <p class="mt-4 text-sm text-white/80">Times and details are on the club calendar.</p>
+      </section>
+
+      <section aria-labelledby="welcome-camp-heading" class={card}>
+        <h2 id="welcome-camp-heading" class={heading}>Winter camp in St. George</h2>
+        <p class="text-flyers-iron mt-2 leading-relaxed">
+          {campDates}, MLK weekend. Three days of desert riding for Flyers XC and Flyers
+          Enduro/Gravity riders. ${winterCamp.pricePerPerson} per person, no deposit. If you added camp
+          when you registered, you're already in.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href={winterCamp.registrationUrl} {...ext} class={button.replace('mt-4 ', '')}>
+            Sign up for camp &rarr;
+          </a>
+          <a
+            href={withBase('/winter-camp')}
+            class="border-flyers-slate text-flyers-slate-dark hover:bg-flyers-snow font-display inline-flex min-h-12 items-center justify-center rounded-xl border-2 px-6 py-2.5 text-base font-extrabold tracking-wider uppercase transition"
+          >
+            See the camp plan
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="welcome-questions-heading" class={card}>
+        <h2 id="welcome-questions-heading" class={heading}>Questions?</h2>
+        <p class="text-flyers-iron mt-2 leading-relaxed">
+          Message Coach Randall on Slack, or call or text <a href={coach.phoneHref} class={link}
+            >{coach.phone}</a
+          >. See you on Jan 2.
+        </p>
+        <p class="text-flyers-iron mt-3 text-sm">
+          More for families: the <a href={withBase('/onboarding')} class={link}>parent handbook</a> and
+          the <a href={withBase('/programs/xc')} class={link}>Flyers XC page</a>.
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
