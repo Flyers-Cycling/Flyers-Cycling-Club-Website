@@ -1,0 +1,56 @@
+---
+// Home page banner for winter camp sign-ups. Facts come from src/data/winter-camp.ts.
+// It shows through winterCamp.registrationClosesDate (Utah time), then hides on its own.
+import { winterCamp } from '../../data/winter-camp';
+import { formatEventDate, formatEventDateRange } from '../../lib/dates';
+import { windowAttrs } from '../../lib/dateWindows';
+import { withBase } from '../../lib/urls';
+
+const withoutYear = (label: string) => label.replace(/, \d{4}/g, '');
+const dates = withoutYear(formatEventDateRange(winterCamp.startDate, winterCamp.endDate));
+const closes = withoutYear(formatEventDate(winterCamp.registrationClosesDate));
+const price = `$${winterCamp.pricePerPerson}`;
+const show = Boolean(winterCamp.registrationUrl);
+---
+
+{
+  show && (
+    <aside
+      {...windowAttrs({ until: winterCamp.registrationClosesDate })}
+      aria-labelledby="camp-banner-title"
+      class="bg-flyers-gold text-flyers-slate-dark mb-8 flex flex-col gap-5 rounded-2xl p-5 shadow-2xl sm:p-7 lg:flex-row lg:items-center lg:justify-between"
+    >
+      <div class="max-w-3xl">
+        <p class="text-xs font-extrabold tracking-widest uppercase">
+          Winter camp · {dates} · {winterCamp.location}
+        </p>
+        <p
+          id="camp-banner-title"
+          class="font-display mt-2 text-3xl leading-tight font-black tracking-wide uppercase sm:text-4xl"
+        >
+          Sign up for winter camp by {closes}
+        </p>
+        <p class="mt-2 text-base leading-relaxed">
+          Four days of desert riding and skills work for {winterCamp.eligibility}. {price} per
+          person covers 3 nights at the condo, 8 meals and snacks, and the evening fun.
+        </p>
+      </div>
+      <div class="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
+        <a
+          href={winterCamp.registrationUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-flyers-slate-dark hover:bg-flyers-slate font-display inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-3 text-lg font-black tracking-wider text-white uppercase transition"
+        >
+          Register for camp &rarr;
+        </a>
+        <a
+          href={withBase('/winter-camp')}
+          class="border-flyers-slate-dark hover:bg-flyers-slate-dark inline-flex min-h-12 items-center justify-center rounded-xl border-2 px-5 py-3 text-base font-extrabold transition hover:text-white"
+        >
+          See the camp plan
+        </a>
+      </div>
+    </aside>
+  )
+}
