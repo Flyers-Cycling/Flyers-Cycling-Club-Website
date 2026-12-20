@@ -1,9 +1,10 @@
 title: Kickoff and first ride
 startDate: '2027-01-02'
 # Replaces the Dec 19 kickoff meeting, which Randall canceled (Nov 28, 2026) as too close to the holidays.
-# TODO(board): add the start time and trailhead once they're set.
-timeLabel: Saturday · Time to be announced
+# Times from the club Google Calendar (Randall, Dec 20, 2026): ride 10 AM to noon, kickoff
+# meeting 6 PM at Randall's house. The ride spot depends on the weather.
+timeLabel: Saturday · Ride 10 AM, kickoff meeting 6 PM
 program: xc
 category: practice
-location: Trailhead to be announced (picked based on the weather)
-summary: The Flyers XC season kickoff and first group ride of 2027, for riders and parents. Meet your coaches and team, hear how the season works, then ride in small groups matched by pace and skill. We'll share the start time and trailhead closer to the day.
+location: Road ride, probably the Murdock Canal Trail (weather pending). Meeting at Coach Randall's house.
+summary: The first Flyers XC group ride of 2027 is a morning road ride, in small groups matched by pace. That evening, riders and parents meet the coaches and team and hear how the season works. We'll confirm the ride spot in Slack once we see the weather.
