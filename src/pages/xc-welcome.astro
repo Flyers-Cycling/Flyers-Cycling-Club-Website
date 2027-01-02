@@ -14,7 +14,7 @@ import { kitStoreClosesLabel, kitStoreOpenStates } from '../lib/kitStore';
 const { slack, googleCalendarSubscribeUrl, voltKitStore, trainingPeaksCoachUrl } =
   siteConfig.integrations;
 
-// From Randall (Dec 20, 2026). Kickoff details match the club Google Calendar.
+// From Randall (Dec 20, 2026; ride time and trailhead Jan 1, 2027). Kickoff details match the club Google Calendar.
 // The kit store close date comes from siteConfig; the order button hides on its own after it.
 const kitStates = kitStoreOpenStates();
 const coach = {
@@ -23,9 +23,9 @@ const coach = {
 };
 const kickoff = {
   dateLabel: 'Saturday, Jan 2',
-  rideTime: '10 AM to noon',
+  rideTime: '8 to 10 AM',
   rideNote:
-    'A road ride, probably on the Murdock Canal Trail. We pick the spot based on the weather and post it in #info.',
+    'A road ride on the Murdock Canal Trail. Meet at the Bull River Road Trailhead. Weather changes get posted in #info.',
   meetingTime: '6 PM',
   meetingPlace: "Coach Randall's house, 1231 S 780 W",
 };
