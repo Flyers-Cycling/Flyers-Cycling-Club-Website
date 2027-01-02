@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
   anyRegistrationOpen,
   effectiveRegistrationStatus,
@@ -12,6 +12,14 @@ const none = { xc: '', enduro: '' };
 const xcOnly = { xc: 'https://example.org/xc', enduro: '' };
 
 describe('registrationCta', () => {
+  // Pin the date: these cases describe the site while registration is open, whatever day tests run.
+  beforeAll(() => {
+    vi.useFakeTimers({ now: new Date('2026-12-02T12:00:00-07:00') });
+  });
+  afterAll(() => {
+    vi.useRealTimers();
+  });
+
   it('points to /register with the open date until the form link is set', () => {
     const cta = registrationCta('xc', none);
     expect(cta.isOpen).toBe(false);
